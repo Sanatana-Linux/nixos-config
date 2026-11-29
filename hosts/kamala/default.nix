@@ -67,10 +67,7 @@
           rootless = true;
           nvidia = true;
         };
-        virt-manager = {
-          enable = true;
-          libguestfsIntrospection = false;
-        };
+        virt-manager.enable = true;
         quickemu.enable = true;
         waydroid = {
           enable = true;

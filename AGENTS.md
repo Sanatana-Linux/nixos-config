@@ -2,7 +2,7 @@
 
 # The ShizNix
 
-> Flake-based NixOS configuration with 4 hosts, home-manager as NixOS module, enable-by-option module system, and system-wide Stylix theming.
+> Flake-based NixOS configuration with 6 hosts, home-manager as NixOS module, enable-by-option module system, and system-wide Stylix theming.
 
 ## Architecture
 
@@ -18,15 +18,15 @@
 
 | Directory | Purpose |
 |-----------|---------|
-| `flake.nix` | Flake entry — 13 inputs, 5 hosts, overlays, templates, packages |
+| `flake.nix` | Flake entry — 18 inputs, 6 hosts, overlays, templates, packages |
 | `modules/nixos/` | System-level modules — 15 categories (see `modules/nixos/AGENTS.md`) |
 | `modules/home-manager/` | User-level modules — 7 categories (see `modules/home-manager/AGENTS.md`) |
 | `modules/home-manager/users/` | Per-user home-manager configs — tlh, smg, user |
-| `hosts/` | Per-host NixOS configs — 4 hosts (see `hosts/AGENTS.md`) |
+| `hosts/` | Per-host NixOS configs — 6 hosts (see `hosts/AGENTS.md`) |
 | `overlays/` | Nixpkgs overlays (see `overlays/AGENTS.md`) |
 | `pkgs/` | Custom packages — 8 derivations (see `pkgs/AGENTS.md`) |
 | `external/` | Git submodules — awesome, nvim, firefox, base16 scheme (see `external/AGENTS.md`) |
-| `templates/` | 42 dev environment flake templates (see `templates/AGENTS.md`) |
+| `templates/` | 44 dev environment flake templates (see `templates/AGENTS.md`) |
 
 ## Hosts
 
@@ -36,6 +36,7 @@
 | kamala | AMD desktop (ASUS Pro WS, Ryzen 9) | tlh | NVIDIA GTX 1080 | awesome+LightDM | linuxPackages_xanmod_latest |
 | matangi | Lenovo Legion Pro | smg | NVIDIA+Intel Prime | xfce | linuxPackages_xanmod_latest |
 | bhairavi | VM | tlh | modesetting | awesome | linuxPackages_xanmod_latest |
+| dhumavati | Raspberry Pi 3 (headless DNS) | tlh | — | — | — |
 | chhinamasta | Live USB ISO | user | Intel | awesome | linuxPackages_xanmod_latest |
 
 ## Development

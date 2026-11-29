@@ -170,6 +170,34 @@
           MANIFEST
           touch $out
         '';
+      # Assert every host sets stateVersion and it has not drifted from the
+      # original install value. Add new hosts here as they are provisioned.
+      stateVersion-assertions = let
+        expected = {
+          bagalamukhi = "24.11";
+          kamala = "24.11";
+          matangi = "24.11";
+          bhairavi = "24.11";
+          dhumavati = "24.11";
+          chhinamasta = "24.11";
+        };
+        checks = nixpkgs.lib.concatStringsSep "\n" (
+          nixpkgs.lib.mapAttrsToList (host: ver: let
+            actual = self.nixosConfigurations.${host}.config.system.stateVersion;
+          in ''
+            if [ "${actual}" != "${ver}" ]; then
+              echo "FAIL: ${host} stateVersion is ${actual}, expected ${ver}" >&2
+              exit 1
+            fi
+          '')
+          expected
+        );
+      in
+        pkgs.runCommand "stateVersion-assertions" {} ''
+          ${checks}
+          echo "All stateVersions match." >&2
+          touch $out
+        '';
     });
 
     nixosConfigurations = {

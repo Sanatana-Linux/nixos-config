@@ -20,8 +20,9 @@ in {
       # System Management
       gnome-disk-utility # Disk manager
       gparted # Partition editor
-      bleachbit # System cleaner
-      file-roller # Archive manager
+      (bleachbit.overridePythonAttrs (old: {
+        propagatedBuildInputs = old.propagatedBuildInputs ++ [python3Packages.psutil];
+      })) # System cleaner (psutil included for full functionality)      file-roller # Archive manager
       gnome-font-viewer
       # Desktop Integration
       libnotify # Desktop notifications

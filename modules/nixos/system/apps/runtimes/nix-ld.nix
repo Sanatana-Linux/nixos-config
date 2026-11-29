@@ -97,6 +97,8 @@ in {
         ]
         ++ [
           libvdpau # Video Decode and Presentation API for Unix
+          libguestfs # VM disk image introspection (virt-manager guestfs)
+          guestfs-tools
           libvdpau-va-gl # VDPAU driver with VA-API backend
           libva-vdpau-driver # VAAPI to VDPAU translation library
           # GStreamer - multimedia framework for audio/video processing

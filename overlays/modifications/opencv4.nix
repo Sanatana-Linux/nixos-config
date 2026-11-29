@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  modifications = final: prev: {
+  modifications = _final: prev: {
     # opencv only reaches this system through frei0r (video effects) and
     # nothing here calls cv2.cuda or the dnn CUDA backend — GPU inference runs
     # through ollama-cuda and torch, and the ncnn upscalers use Vulkan. With

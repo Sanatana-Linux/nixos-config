@@ -1,9 +1,3 @@
-let
-  lock = (builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked;
-in
-  import
-  (fetchTarball {
-    url = "https://github.com/nixos-unstable/nixpkgs/archive/${lock.rev}.tar.gz";
-    sha256 = lock.narHash;
-  })
-.defaultNix
+# Compatibility shim for non-flake callers (e.g. nix-instantiate, nix repl).
+# The flake is the authoritative entry point; this re-exports its outputs.
+(builtins.getFlake (toString ./.))

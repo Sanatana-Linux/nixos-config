@@ -10,12 +10,6 @@ with lib; let
 in {
   options.modules.system.virtualization.virt-manager = {
     enable = mkEnableOption "Virtual machine management with virt-manager";
-
-    libguestfsIntrospection = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Enable libguestfs for VM disk image introspection (guestfish, virt-inspector, etc.)";
-    };
   };
 
   config = mkIf cfg.enable {
@@ -34,21 +28,19 @@ in {
     users.groups.tss = {};
     users.groups.kvm = {};
 
-    environment.systemPackages = with pkgs;
-      [
-        virt-manager
-        qemu_kvm
-        qemu-utils
-        qemu-python-utils
-        qtemu
-        quickemu
-        OVMFFull
-        swtpm
-      ]
-      ++ lib.optionals cfg.libguestfsIntrospection [
-        libguestfs
-        libguestfs-with-appliance
-      ];
+    environment.systemPackages = with pkgs; [
+      qemu_kvm
+      qemu-utils
+      qemu-python-utils
+      qtemu
+      quickemu
+      OVMFFull
+      swtpm
+    ];
+
+    # Auto-connect virt-manager to the local libvirt daemon (qemu:///system)
+    # and pull in the virt-manager GUI package.
+    programs.virt-manager.enable = true;
 
     virtualisation.libvirtd = {
       enable = true;

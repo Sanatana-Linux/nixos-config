@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  modifications = final: prev: {
+  modifications = _final: prev: {
     # pipx and anyio fail their own test suites inside the Nix sandbox: pipx
     # wants a writable venv, anyio's TLS and hypothesis plugins need network.
     # Only the checks fail, never the build, so the tests are skipped rather

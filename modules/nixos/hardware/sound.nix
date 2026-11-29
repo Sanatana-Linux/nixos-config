@@ -17,7 +17,9 @@ in {
       audio.enable = true;
       wireplumber.enable = true;
       pulse.enable = true;
-      jack.enable = true;
+      # jack.enable is deprecated (global LD_LIBRARY_PATH impurity).
+      # Use the pw-jack wrapper from pipewire.jack where JACK clients need it.
+      jack.enable = false;
       alsa = {
         enable = true;
         support32Bit = true;

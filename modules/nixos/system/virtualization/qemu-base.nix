@@ -52,6 +52,7 @@ in {
       docker-slim
       libvirt
       libvirt-glib
+      libvirt-dbus
       libgovirt
       quickemu
       qemu-utils

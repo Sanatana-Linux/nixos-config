@@ -110,6 +110,15 @@
     # This is a function that generates an attribute by calling a function you
     # pass to it, with each system as an argument
     forAllSystems = nixpkgs.lib.genAttrs systems;
+
+    # Stylix master hardcodes release "26.11" and home-manager tracks
+    # release-26.05 while our nixpkgs is 27.05 (unstable). Both follow
+    # our nixpkgs input, so the code is in sync — only the version
+    # strings lag. Silence until upstream catches up. Checked: 2026-11-29.
+    releaseCheckOverrides = {
+      stylix.enableReleaseChecks = false;
+    };
+    hmReleaseOverride = {home.enableNixpkgsReleaseCheck = false;};
   in {
     # Alejandra formatting
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
@@ -129,27 +138,36 @@
     );
 
     checks = forAllSystems (system: let
-      pkgs = nixpkgs.legacyPackages.${system};
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     in {
       alejandra =
         pkgs.runCommand "check-formatting" {
           buildInputs = [pkgs.alejandra];
         } ''
           cd ${self}
-          alejandra --check . >&2 || (echo "Formatting check failed. Run: alejandra ." >&2; exit 1)
+          # Only check files we own; external/ is a submodule with its own repo.
+          find . -name '*.nix' -not -path './external/*' -print0 \
+            | xargs -0 alejandra --check >&2 \
+            || (echo "Formatting check failed. Run: alejandra ." >&2; exit 1)
           touch $out
         '';
-      eval-all-hosts =
-        pkgs.runCommand "eval-all-hosts" {
-          buildInputs = [pkgs.nixos-rebuild];
-        } ''
-          for host in bagalamukhi kamala matangi bhairavi chhinamasta; do
-            echo "Evaluating $host..." >&2
-            nix-instantiate --eval --strict -E '(import ${self}).nixosConfigurations.''${host}.config.system.build.toplevel' > /dev/null 2>&1 || (
-              echo "Evaluation failed for $host" >&2
-              exit 1
-            )
-          done
+      # Evaluation gate: forces each host's toplevel derivation path to be
+      # resolved at check time. If any host has an evaluation error the
+      # check fails. This does NOT build the hosts — .drvPath is a string.
+      eval-all-hosts = let
+        hostDrvPaths = nixpkgs.lib.concatStringsSep "\n" (
+          map
+          (host: "${host}: ${self.nixosConfigurations.${host}.config.system.build.toplevel.drvPath}")
+          (builtins.attrNames self.nixosConfigurations)
+        );
+      in
+        pkgs.runCommand "eval-all-hosts" {} ''
+          cat <<'MANIFEST'
+          ${hostDrvPaths}
+          MANIFEST
           touch $out
         '';
     });
@@ -162,6 +180,7 @@
         modules = [
           inputs.sops-nix.nixosModules.sops
           inputs.stylix.nixosModules.stylix
+          releaseCheckOverrides
           inputs.nur.modules.nixos.default
           inputs.nixos-hardware.nixosModules.lenovo-legion-16irx9h
           inputs.nix-index-database.nixosModules.nix-index
@@ -176,6 +195,7 @@
               overwriteBackup = true;
               extraSpecialArgs = {inherit inputs outputs;};
               sharedModules = [
+                hmReleaseOverride
                 ./modules/home-manager
               ];
               users = {
@@ -196,6 +216,7 @@
         modules = [
           inputs.sops-nix.nixosModules.sops
           inputs.stylix.nixosModules.stylix
+          releaseCheckOverrides
           inputs.nur.modules.nixos.default
           inputs.disko.nixosModules.disko
           inputs.nixos-hardware.nixosModules.asus-pro-ws-x570-ace
@@ -211,6 +232,7 @@
               overwriteBackup = true;
               extraSpecialArgs = {inherit inputs outputs;};
               sharedModules = [
+                hmReleaseOverride
                 ./modules/home-manager
               ];
               users = {
@@ -227,6 +249,7 @@
         modules = [
           inputs.sops-nix.nixosModules.sops
           inputs.stylix.nixosModules.stylix
+          releaseCheckOverrides
           inputs.nur.modules.nixos.default
           inputs.nixos-hardware.nixosModules.lenovo-legion-16irx9h
           inputs.home-manager.nixosModules.home-manager
@@ -239,7 +262,7 @@
               backupFileExtension = "bak";
               overwriteBackup = true;
               extraSpecialArgs = {inherit inputs outputs;};
-              sharedModules = [./modules/home-manager];
+              sharedModules = [hmReleaseOverride ./modules/home-manager];
               users = {
                 smg = {imports = [./modules/home-manager/users/smg/default.nix];};
               };
@@ -254,6 +277,7 @@
         modules = [
           inputs.sops-nix.nixosModules.sops
           inputs.stylix.nixosModules.stylix
+          releaseCheckOverrides
           inputs.nur.modules.nixos.default
           inputs.home-manager.nixosModules.home-manager
           inputs.nixos-generators.nixosModules.all-formats
@@ -266,7 +290,7 @@
               backupFileExtension = "bak";
               overwriteBackup = true;
               extraSpecialArgs = {inherit inputs outputs;};
-              sharedModules = [./modules/home-manager];
+              sharedModules = [hmReleaseOverride ./modules/home-manager];
               users = {
                 tlh = {imports = [./modules/home-manager/users/tlh/default.nix];};
               };
@@ -297,6 +321,7 @@
           inputs.nur.modules.nixos.default
           inputs.nixos-hardware.nixosModules.raspberry-pi-3
           inputs.stylix.nixosModules.stylix
+          releaseCheckOverrides
           inputs.home-manager.nixosModules.home-manager
           inputs.greeter-ganapati.nixosModules.default
           inputs.om.nixosModules.om
@@ -308,6 +333,7 @@
               overwriteBackup = true;
               extraSpecialArgs = {inherit inputs outputs;};
               sharedModules = [
+                hmReleaseOverride
                 ./modules/home-manager/desktop
                 ./modules/home-manager/environment
                 ./modules/home-manager/packages
@@ -341,6 +367,7 @@
         modules = [
           inputs.sops-nix.nixosModules.sops
           inputs.stylix.nixosModules.stylix
+          releaseCheckOverrides
           inputs.nur.modules.nixos.default
           inputs.home-manager.nixosModules.home-manager
           inputs.greeter-ganapati.nixosModules.default
@@ -353,6 +380,7 @@
               overwriteBackup = true;
               extraSpecialArgs = {inherit inputs outputs;};
               sharedModules = [
+                hmReleaseOverride
                 ./modules/home-manager
               ];
               users.user = {imports = [./modules/home-manager/users/user/default.nix];};

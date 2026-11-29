@@ -25,7 +25,7 @@
         # `tools-add-128-bit-integer-types-for-aarch64.patch` already applied.
         # patchPhase then fails with "Reversed patch detected" because it
         # prompts interactively. Drop already-applied patches to work around this.
-        kernel = kPrev.kernel.overrideAttrs (old: {
+        kernel = kPrev.kernel.overrideAttrs (_old: {
           patches = [];
         });
       });

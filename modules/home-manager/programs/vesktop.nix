@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.modules.programs.vesktop;
@@ -12,6 +13,12 @@ in {
   config = lib.mkIf cfg.enable {
     programs.vesktop = {
       enable = true;
+      # Vesktop 1.7.2 from pkgs/, built against nixpkgs' Vencord. The Vencord
+      # that ships inside the upstream build no longer matches Discord's web
+      # bundle: its patches throw inside module factories and the window stays
+      # blank.
+      package = pkgs.callPackage ../../../pkgs/vesktop {};
+      vencord.useSystem = true;
       settings = {
         discordBranch = "stable";
         minimizeToTray = false;
@@ -24,7 +31,11 @@ in {
           autoUpdateNotification = false;
           useQuickCss = true;
           themeLinks = [];
-          eagerPatches = true;
+          # Leave off. Eager patching applies every patch at module-load time,
+          # and against Discord's current web bundle one of those patches
+          # throws inside a module factory: the app never mounts and Vesktop
+          # ends up in a blank-window relaunch loop.
+          eagerPatches = false;
           enableReactDevtools = true;
           frameless = false;
           transparent = true;

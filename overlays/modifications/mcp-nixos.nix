@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  modifications = final: prev: let
+  modifications = final: _prev: let
     # Import stable nixpkgs for pinned Python packages
     stable-pkgs = import inputs.stable {
       system = final.stdenv.hostPlatform.system;

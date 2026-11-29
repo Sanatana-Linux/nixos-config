@@ -19,7 +19,7 @@ in {
       }:
         buildFHSUserEnv {
           name = "fhs-shell";
-          targetPkgs = pkgs: [zlib];
+          targetPkgs = _pkgs: [zlib];
           profile = ''
             export NIX_SHELL="fhs"
           '';

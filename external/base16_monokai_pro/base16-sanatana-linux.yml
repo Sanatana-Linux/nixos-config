@@ -10,9 +10,9 @@ base06: "#d9d5df" # Light Accent Foreground
 base07: "#f7f1ff" # Bright Accent Foreground
 base08: "#fc618d" # Red
 base09: "#ff9e64" # Orange
-base0A: "#fce566" # Yellow `many Bothans died to bring you this yellow.`
-base0B: "#7dca99" # Green 
-base0C: "#59bbe5" # Cyan
-base0D: "#6b9ce8" # Blue
-base0E: "#948ae3" # Magenta
+base0A: "#e0b07a" # Sand, softened
+base0B: "#7ed6a8" # Mint, softened
+base0C: "#5ad4e6" # Banner footer cyan
+base0D: "#8fa6e0" # Periwinkle, softened
+base0E: "#c084e0" # Violet, softened
 base0F: "#555566" # Alt Grey Tone

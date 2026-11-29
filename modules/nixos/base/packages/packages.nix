@@ -4,9 +4,7 @@
   pkgs,
   ...
 }:
-with lib; let
-  cfg = config.modules.base.packages;
-in {
+with lib; {
   imports = [
     ./archives.nix
     ./core.nix

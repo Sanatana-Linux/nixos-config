@@ -17,7 +17,6 @@ with lib; let
     else "-${cfg.variant}";
   firefoxDesktopName = "firefox${firefoxSuffix}.desktop";
   firefoxBinaryName = "firefox${firefoxSuffix}";
-  firefoxWmClass = "firefox${firefoxSuffix}";
 
   firefox-with-autoconfig =
     (cfg.package.override {
@@ -129,12 +128,6 @@ in {
           absolute-enable-right-click
           auto-referer
           auto-tab-discard
-          # Bitwarden is deliberately not listed here: it is installed from AMO
-          # (signed, and ahead of the NUR revision), and its optional
-          # nativeMessaging permission is revoked so it never dials the
-          # Bitwarden desktop app. Repacking the XPI to strip desktop
-          # integration is not an option — this Firefox is built with
-          # MOZ_REQUIRE_SIGNING, which deletes a modified XPI at startup.
           cookie-quick-manager
           copy-selection-as-markdown
           don-t-fuck-with-paste
@@ -270,6 +263,97 @@ in {
           "widget.use-xdg-desktop-portal.mime-handler" = true;
           "xpinstall.signatures.required" = false;
           "extensions.webextensions.restrictedDomains" = " ";
+          # Performance Boosting
+          #
+          # Values track the RapidFox "medium" (8GB RAM) user.js preset, not its
+          # 16GB+ preset: on a 32GB machine the browser still gets the modest
+          # budget, because the goal is a fast browser, not one that hoards RAM.
+          # Entries from that preset that only apply elsewhere are left out:
+          # Windows-only prefs (config.trim_on_minimize, timer.*, media.wmf.*,
+          # dom.ipc.processPriorityManager.backgroundUsesEcoQoS), Wayland-only
+          # widget.wayland.* (this session is X11), Zen-only zen.* prefs, the
+          # search-suggestion and AI/ML prefs, and gfx.webrender.software = false
+          # which would break rendering on GPU-less hosts (bhairavi).
+          # Nothing here touches toolkit.legacyUserProfileCustomizations or
+          # general.config.*, so the userChrome.css / fx-autoconfig loading path
+          # is unaffected.
+          "browser.preferences.defaultPerformanceSettings.enabled" = false;
+
+          # Network — wider parallelism, no idle prefetching or predictor sockets
+          "network.http.max-connections" = 1800;
+          "network.http.max-persistent-connections-per-server" = 8;
+          "network.http.max-urgent-start-excessive-connections-per-host" = 5;
+          "network.http.request.max-start-delay" = 5;
+          "network.http.pacing.requests.enabled" = false;
+          "network.http.pacing.requests.burst" = 32;
+          "network.http.pacing.requests.min-parallelism" = 10;
+          "network.http.speculative-parallel-limit" = 0;
+          "network.dnsCacheExpiration" = 600;
+          "network.dnsCacheExpirationGracePeriod" = 120;
+          "network.dnsCacheEntries" = 10000;
+          "network.ssl_tokens_cache_capacity" = 32768;
+          "network.dns.disablePrefetch" = true;
+          "network.dns.disablePrefetchFromHTTPS" = true;
+          "network.prefetch-next" = false;
+          "network.predictor.enabled" = false;
+          "network.predictor.enable-prefetch" = false;
+          "browser.urlbar.speculativeConnect.enabled" = false;
+          "browser.places.speculativeConnect.enabled" = false;
+
+          # Memory & caching — 2 GiB disk cache, 64 MiB in-process cache, disk
+          # writes batched instead of per-navigation
+          "javascript.options.mem.high_water_mark" = 128;
+          "browser.cache.disk.enable" = true;
+          "browser.cache.disk.capacity" = 2097152;
+          "browser.cache.disk.smart_size.enabled" = false;
+          "browser.cache.disk.metadata_memory_limit" = 16384;
+          "browser.cache.memory.capacity" = 65536;
+          "browser.cache.memory.max_entry_size" = 32768;
+          "browser.cache.max_shutdown_io_lag" = 100;
+          "image.mem.max_decoded_image_kb" = 512000;
+          "image.cache.size" = 10485760;
+          "image.mem.decode_bytes_at_a_time" = 65536;
+          "image.mem.shared.unmap.min_expiration_ms" = 90000;
+          "media.memory_cache_max_size" = 524288;
+          "media.memory_caches_combined_limit_kb" = 2097152;
+          "media.cache_readahead_limit" = 600;
+          "media.cache_resume_threshold" = 300;
+          "browser.sessionstore.interval" = 60000;
+          "browser.sessionhistory.max_total_viewers" = 10;
+          "browser.sessionstore.max_tabs_undo" = 10;
+          "browser.sessionstore.max_entries" = 10;
+
+          # GPU & rendering — compositor and shader/paint caches sized for a
+          # discrete GPU (webrender.all / .enabled already set above)
+          "gfx.webrender.compositor" = true;
+          "gfx.webrender.precache-shaders" = true;
+          "gfx.canvas.accelerated.cache-items" = 32768;
+          "gfx.canvas.accelerated.cache-size" = 4096;
+          "gfx.canvas.max-size" = 16384;
+          "webgl.max-size" = 16384;
+
+          # UI responsiveness — no scroll momentum/deceleration physics, shorter
+          # wheel-scroll animation, no rubber-band overscroll
+          "ui.submenuDelay" = 0;
+          "dom.element.animate.enabled" = true;
+          "apz.overscroll.enabled" = false;
+          "general.smoothScroll.msdPhysics.enabled" = false;
+          "general.smoothScroll.currentVelocityWeighting" = 0;
+          "general.smoothScroll.stopDecelerationWeighting" = 1;
+          "general.smoothScroll.mouseWheel.durationMaxMS" = 150;
+          "general.smoothScroll.mouseWheel.durationMinMS" = 50;
+          "mousewheel.min_line_scroll_amount" = 15;
+          "mousewheel.scroll_series_timeout" = 10;
+
+          # Processes & tabs — 4 content processes instead of 8, two prewarmed;
+          # accessibility service forced off (drop this line if a screen reader
+          # or other AT-SPI consumer is ever needed)
+          "dom.ipc.processCount" = 4;
+          "dom.ipc.keepProcessesAlive.web" = 2;
+          "accessibility.force_disabled" = 1;
+
+          # Media — HEVC WebCodecs decode (vaapi/hardware decoding already set)
+          "dom.media.webcodecs.h265.enabled" = true;
         };
 
         search = {

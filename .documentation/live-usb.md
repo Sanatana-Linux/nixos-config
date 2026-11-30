@@ -1,19 +1,21 @@
-# Live Usb
+# Live USB
 
-## Generate
+## Build the ISO
 
-```sh
-nix build /etc/nixos#nixosConfigurations.chhinamasta.config.system.build.isoImage    
-```
+bash
+nix build /etc/nixos#nixosConfigurations.chhinamasta.config.system.build.isoImage --impure
 
-or
 
-```sh
-nix build /etc/nixos#nixosConfigurations.chhinamasta.config.system.build.isoImage
-```
+## Write it to USB
 
-## Write it to usb
+Find the drive:
 
-`lsblk -f`
+bash
+lsblk -f
 
-`sudo dd bs=4M if=result/iso/id-live.iso of=/dev/sdX status=progress oflag=sync`
+
+Write (replace /dev/sdX with the actual device — this erases it):
+
+bash
+sudo dd bs=4M if=result/iso/*.iso of=/dev/sdX status=progress oflag=sync
+

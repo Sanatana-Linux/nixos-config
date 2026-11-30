@@ -1,10 +1,16 @@
-# ISO
-<!-- TODO make this work again by adding the necessary code in host/ -->
-## Under Major Renovation
+# ISO / Live USB
 
-Mostly a personal reminder of how to generate the iso
+Build the chhinamasta live image:
 
-```bash
- doas nixos-generate --flake '/etc/nixos/#live-usb' --format iso -o sanatana_linux
-```
-nix build /etc/nixos#nixosConfigurations.chhinamasta.config.system.build.isoImage
+bash
+nix build /etc/nixos#nixosConfigurations.chhinamasta.config.system.build.isoImage --impure
+
+
+The result lands in result/iso/. Write it to a USB drive:
+
+bash
+lsblk -f
+sudo dd bs=4M if=result/iso/*.iso of=/dev/sdX status=progress oflag=sync
+
+
+Replace /dev/sdX with the actual device. Double-check with lsblk — this erases the target.

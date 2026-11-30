@@ -1,63 +1,77 @@
-# Nix Commands
+# Nix commands
 
-While all of this is wrapped in a helper script in this configuration, the `nux` script, I find it is valuable to keep around a list anyway `just in case`
+Quick reference. The om wrapper handles most of these, but the raw commands are here when you need them.
 
-```bash
-# basic flake check
-nix flake check
+## Flake operations
 
-# update flake.lock -> updates all flake inputs (e.g. system update)
+bash
+# Validate the flake
+nix flake check --impure
+
+# Update all inputs
 nix flake update
 
-# update a single flake input
+# Update a single input
 nix flake lock --update-input nixpkgs
 
-# show contents of flake
+# Show flake outputs
 nix flake show
 
-# show flake info
+# Show flake metadata
 nix flake info
 
-# build / check config without applying
-nix build -v '.#nixosConfigurations.laptop.config.system.build.toplevel'
 
-# switch to new config
-nixos-rebuild --use-remote-sudo switch --flake .
+## Building and switching
 
-# build flake output
-nix build build .#rick-roll
+bash
+# Build without applying
+nix build .#nixosConfigurations.bagalamukhi.config.system.build.toplevel --impure
 
-# run flake app
-nix run .#rick-roll
+# Switch to new config
+nixos-rebuild switch --flake .#bagalamukhi --impure --sudo
 
-# run flake app externally
-nix run 'github:mayniklas/nixos#vs-fix'
+# Test config (activate without adding to boot menu)
+nixos-rebuild test --flake .#bagalamukhi --impure --sudo
 
-# run flake app
-nix run nixpkgs#python39 -- --version
 
-# run nix-shell with nodejs-14
-nix-shell -p nodejs-16_x
+## Running packages
 
-# run app in nix-shell
-nix-shell -p nodejs-16_x --run "node -v"
+bash
+# Run a flake app
+nix run .#my-app
 
-# lists all syslinks into the nix store (helpfull for finding old builds that can be deleted)
+# Run a package from nixpkgs
+nix run nixpkgs#python3 -- --version
+
+# Temporary shell with a package
+nix shell nixpkgs#nodejs
+
+
+## Garbage collection
+
+bash
+# List GC roots
 nix-store --gc --print-roots
 
-# delete unused elements in nix store
+# Delete unused store paths
 nix-collect-garbage
 
-# also delete iterations from boot
+# Delete unused store paths + old generations
 sudo nix-collect-garbage -d
 
-# use auto formatter on flake.nix
-nix fmt flake.nix
 
-# get a file's sha256 checksum for packaging purposes
-nix flake prefetch github:<repo>/<repo>/<rev>
+## Misc
 
-# Delete a nix store locations
-nix store delete /nix/store/path/goes/here
+bash
+# Format all nix files
+alejandra .
 
-```
+# Prefetch a flake for packaging
+nix flake prefetch github:owner/repo/rev
+
+# Delete a specific store path
+nix store delete /nix/store/...
+
+# Enter project dev shell
+nix develop
+

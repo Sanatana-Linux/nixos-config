@@ -8,6 +8,11 @@ with lib; let
   cfg = config.modules.system.desktop.packages;
 in {
   options.modules.system.desktop.packages = {
+    enable = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Display server utility packages (X11 and Wayland)";
+    };
     x11 = {
       enable = mkOption {
         type = types.bool;
@@ -24,7 +29,7 @@ in {
     };
   };
 
-  config = {
+  config = mkIf cfg.enable {
     environment.systemPackages = with pkgs;
       optionals cfg.x11.enable [
         xinit

@@ -14,19 +14,21 @@ status: active
 
 ```
 /etc/nixos/
-├── flake.nix               # Flake entry point — 13 inputs, 4 hosts
+├── flake.nix               # Flake entry point — 18 inputs, 6 hosts
 ├── hosts/                  # Host-specific configurations
 │   ├── bagalamukhi/       # tlh's Legion 5 Pro (NVIDIA+Intel)
+│   ├── kamala/            # tlh's AMD desktop (Ryzen 9, NVIDIA GTX 1080)
 │   ├── matangi/           # smg's Legion Pro (NVIDIA+Intel)
 │   ├── bhairavi/          # tlh's VM (modesetting)
+│   ├── dhumavati/         # tlh's Raspberry Pi 3 headless DNS (aarch64)
 │   └── chhinamasta/       # Live USB ISO
 ├── modules/
-│   ├── nixos/             # System-level modules (15 categories)
-│   └── home-manager/      # User-level modules (7 categories)
+│   ├── nixos/             # System-level modules (6 top-level dirs)
+│   └── home-manager/      # User-level modules (9 top-level dirs)
 ├── overlays/              # Nixpkgs overlays
 ├── pkgs/                  # Custom package derivations
-├── external/              # Git submodules (awesome, nvim, firefox, secrets)
-└── templates/             # 42 dev environment flake templates
+├── external/              # Git submodules (awesome, nvim, firefox, secrets, ...)
+└── templates/             # 44 dev environment flake templates
 ```
 
 ## Enable-by-Option Module Pattern

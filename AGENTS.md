@@ -178,17 +178,17 @@ Project context is stored in `.opencode/context/`:
 
 ### Repository References
 
-`.opencode/opencode.jsonc` carries a `references` block pointing at the upstream
-projects this flake actually builds on, so agents can consult the real source
-rather than a cached paraphrase:
+`.opencode/opencode.jsonc` carries a `references` block. Most entries are upstream
+projects this flake builds on; two are background research and are labelled as
+such, so agents can consult the real source rather than a cached paraphrase:
 
 | Reference | Why it matters here |
 |-----------|---------------------|
-| `Mic92/sops-nix` | Secrets module — age over SSH host keys, all four hosts |
+| `Mic92/sops-nix` | Secrets module — age over SSH host keys; 5 of 6 hosts (matangi declares none) |
 | `NixOS/nixpkgs` | Primary package set (nixos-unstable); option and attribute names |
 | `NixOS/nixos-hardware` | Hardware modules, incl. the Legion 16irx9h module |
 | `nix-community/impermanence`, `nix-community/lanzaboote` | Tmpfs system state; Secure Boot |
-| `numtide/flake-utils`, `gytis-ivaskevicius/flake-utils-plus` | Flake helpers behind the four host outputs |
+| `numtide/flake-utils`, `gytis-ivaskevicius/flake-utils-plus` | Background research only — not used; host outputs are a hand-rolled `forAllSystems` |
 | `nixpak/nixpak`, `containers/bubblewrap` | Sandboxed apps |
 | `johnfanv2/LenovoLegionLinux` | EC/WMI fan, RGB and battery control |
 | `Sanatana-Linux/lightdm-webkit2-sanatana` | In-house greeter theme |

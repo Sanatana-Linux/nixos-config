@@ -31,7 +31,9 @@
     ".opencode/rules/nix-secrets-management.md",
     ".opencode/rules/nix-pkgs-system-deprecation.md",
     ".opencode/rules/nixos-rebuild-invocation.md",
-    ".opencode/rules/graph-context.md"
+    ".opencode/rules/graph-context.md",
+    ".opencode/rules/no-auto-rebuild.md",
+    ".opencode/rules/submodule-sync.md"
   ],
   "tools": {
     "nix-build": true,
@@ -73,7 +75,7 @@
     },
     "sops-nix": {
       "repository": "Mic92/sops-nix",
-      "description": "sops-nix module used for encrypted secrets (age, SSH host keys) across all four hosts. Reference when touching sops.secrets or external/secrets.",
+      "description": "sops-nix module used for encrypted secrets (age, SSH host keys). Used by bagalamukhi, kamala, bhairavi, dhumavati and chhinamasta; matangi deliberately declares no secrets. Reference when touching sops.secrets or external/secrets.",
       "hidden": true
     },
     "nixpkgs": {
@@ -98,12 +100,12 @@
     },
     "flake-utils": {
       "repository": "numtide/flake-utils",
-      "description": "Flake helper library — eachSystem/eachDefaultSystem patterns behind the four host outputs.",
+      "description": "Background research only — this flake does not use flake-utils. Host outputs come from a hand-rolled forAllSystems = nixpkgs.lib.genAttrs systems. Useful for comparing helper-library approaches.",
       "hidden": true
     },
     "flake-utils-plus": {
       "repository": "gytis-ivaskevicius/flake-utils-plus",
-      "description": "Extended flake helpers in use. See context/flake-utils-plus.md.",
+      "description": "Background research only — not a flake input and not in use. See context/flake-utils-plus.md for the comparison that led to the hand-rolled approach.",
       "hidden": true
     },
     "nixpak": {

@@ -3,10 +3,16 @@
 #   nix run github:nix-community/disko/latest -- --mode disko \
 #     /etc/nixos/hosts/kamala/disko.nix
 #
-# WARNING: this WIPES /dev/nvme0n1 and /dev/sda.
+# WARNING: this WIPES the disks declared below and nothing else.
 #
-#   nvme0n1  ->  512M ESP (/boot/efi) + 1G plaintext /boot + LUKS2 root (ext4 /)
-#   sda      ->  LUKS2 data (ext4 /home/tlh/Data)
+#   nvme0n1 (970 EVO …574756N)  ->  512M ESP (/boot/efi) + 1G /boot + LUKS2 root (ext4 /)
+#   sdc     (Seagate 2TB)       ->  LUKS2 data       (ext4  /home/tlh/Data)
+#   nvme1n1 (970 EVO …545721D)  ->  LUKS2 containers (btrfs /var/lib/incus)
+#
+# /data (2 TB Toshiba) and /backup (3 TB Hitachi) are deliberately NOT here.
+# /data is a restic source and /backup holds the repository; both are created
+# by hand and mounted from hosts/kamala/default.nix. disko wipes what it owns,
+# so a reinstall must not be able to reach either one.
 #
 # BOTH LUKS volumes are formatted from the SAME passphrase file
 # (/root/luks.key) so disko asks for NOTHING and the two share one password.
@@ -24,7 +30,7 @@
   disko.devices.disk = {
     nvme = {
       type = "disk";
-      device = "/dev/nvme0n1";
+      device = "/dev/disk/by-id/nvme-Samsung_SSD_970_EVO_500GB_S5H7NS0N574756N";
       content = {
         type = "gpt";
         partitions = {
@@ -67,9 +73,9 @@
       };
     };
 
-    sda = {
+    data = {
       type = "disk";
-      device = "/dev/sda";
+      device = "/dev/disk/by-id/ata-ST2000LM003_HN-M201RAD_S362J9AG918066";
       content = {
         type = "gpt";
         partitions.data = {
@@ -92,12 +98,11 @@
       };
     };
 
-    # Second NVMe holds the Docker data root (images, containers, volumes and
-    # build cache) so large docker/comfyui images stop competing with / and
-    # /nix on the root disk. Unlocks from the keyfile copied into the initrd by
-    # boot.initrd.secrets (see default.nix), so it never prompts.
-    # NOTE: on this machine the disk enumerates as nvme0 and the partition is
-    # labeled "containers" (not disk-*-containers) — keep label="containers".
+    # Second NVMe is Incus's state + fast storage pool. btrfs (not ext4) because
+    # the pool driver needs subvolumes for snapshots and clones; an ext4 source
+    # forces the snapshot-less "dir" driver. Unlocks from the keyfile copied
+    # into the initrd by boot.initrd.secrets (see default.nix), so it never
+    # prompts.
     nvme1 = {
       type = "disk";
       device = "/dev/disk/by-id/nvme-Samsung_SSD_970_EVO_500GB_S5H7NS0N545721D";
@@ -115,8 +120,9 @@
             };
             content = {
               type = "filesystem";
-              format = "ext4";
-              mountpoint = "/var/lib/docker";
+              format = "btrfs";
+              mountpoint = "/var/lib/incus";
+              mountOptions = ["compress=zstd:3" "noatime"];
             };
           };
         };

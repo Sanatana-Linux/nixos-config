@@ -14,6 +14,7 @@ Per-host NixOS configuration directories. Each host has its own `default.nix` th
 | `kamala/default.nix` | AMD desktop (Ryzen 9 + ASUS Pro WS AM4, NVIDIA GTX 1080, user: tlh) |
 | `bhairavi/default.nix` | VM/secondary host (user: tlh) |
 | `matangi/default.nix` | Sara's laptop (Lenovo Legion Pro, user: smg) |
+| `dhumavati/default.nix` | Raspberry Pi 3 headless DNS server (user: tlh) |
 | `chhinamasta/default.nix` | Live USB ISO (user: user) |
 
 ## Subdirectories
@@ -24,6 +25,7 @@ Per-host NixOS configuration directories. Each host has its own `default.nix` th
 | `kamala/` | AMD desktop, single NVIDIA GTX 1080, wired, SSH-managed from bagalamukhi (see `kamala/AGENTS.md`) |
 | `bhairavi/` | VM configuration (see `bhairavi/AGENTS.md`) |
 | `matangi/` | Sara's laptop with NVIDIA (see `matangi/AGENTS.md`) |
+| `dhumavati/` | Raspberry Pi 3 headless DNS/ad-blocker (aarch64, see `dhumavati/AGENTS.md`) |
 | `chhinamasta/` | Live ISO builder (see `chhinamasta/AGENTS.md`) |
 
 ## For AI Agents

@@ -17,15 +17,23 @@ rebuild it; never hand-edit it and never commit it.
 
 ## Current Shape
 
-2,572 nodes / 14,339 edges, from 403 context chunks + 2,316 code chunks:
+4,229 nodes / 25,015 edges, from 480 context chunks + 5,489 code chunks:
 
 | Node type | Count | Node type | Count |
 |-----------|------:|-----------|------:|
-| symbol | 1,585 | reference | 152 |
-| file | 497 | skill | 139 |
-| module | 127 | agent | 31 |
-| source-summary | 20 | concept | 10 |
-| rule | 8 | decision / entity / synthesis | 1 each |
+| symbol | 2,984 | reference | 177 |
+| file | 664 | skill | 147 |
+| module | 177 | agent | 32 |
+| source-summary | 21 | concept | 11 |
+| rule | 11 | synthesis | 3 |
+
+| Edge type | Count |
+|-----------|------:|
+| uses | 17,532 |
+| defines | 4,254 |
+| part_of | 2,479 |
+| related_to | 748 |
+| derived_from | 2 |
 
 ## Query It
 
@@ -47,7 +55,7 @@ candidates in hand and want them ordered.
 
 ```bash
 export OPCODE_DIR=/etc/nixos
-G=/home/tlh/.config/opencode/skills/graph-context/scripts/graph.ts
+G=/home/tlh/.config/opencode/plugins/hubs/data/skills/graph-context/scripts/graph.ts
 V=/home/tlh/.config/opencode/skills/vectorize-context/scripts/vectorize.ts
 
 node $V            # embeddings for context + code (index-time, may download)

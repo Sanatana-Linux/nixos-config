@@ -72,9 +72,7 @@
           ui.enable = true;
           adminUsers = ["tlh"];
         };
-        virt-manager = {
-          enable = true;
-        };
+        virt-manager.enable = true;
         quickemu.enable = true;
         waydroid = {
           enable = true;

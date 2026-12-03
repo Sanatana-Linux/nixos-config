@@ -1,6 +1,6 @@
 # Wiki Catalog
 
-> Auto-maintained catalog of all context files. Last updated: 2026-10-23
+> Auto-maintained catalog of all context files. Last updated: 2026-11-30
 
 ---
 
@@ -12,7 +12,7 @@
 | [[nixos-installation-guide]] | Complete installation workflow from live ISO through post-setup and secrets management |
 | [[nixos-troubleshooting]] | Collection of issues and fixes — build failures, thermal, NVIDIA, ZSH, Neovim, console fonts |
 | [[nixos-package-management]] | Searching for packages, declarative vs imperative install, nix-search-cli |
-| [[nix-flake-templates]] | 42 dev environment templates (bun, go, rust, python, etc.) and usage workflow |
+| [[nix-flake-templates]] | 44 dev environment templates (bun, go, rust, python, etc.) and usage workflow |
 | [[zsh-keybindings]] | Custom ZSH keybindings — line/word navigation, history, completion menu, vi-mode |
 | [[lenovo-legion-ec-wmi-interface-reference]] | EC, WMI, ACPI, and firmware interfaces for Lenovo Legion laptops (model: Legion Pro 5 16IRX9) |
 | [[lenovo-legion-kernel-overlay-fixes]] | Two critical patches to the nixpkgs lenovo-legion package — sysfs path fix and upstream tracking |
@@ -55,10 +55,10 @@
 | [[research/opencode-bun-segfault-config-keys]] | OpenCode Bun segfault from invalid config keys |
 | [[research/lenovo-advanced-bios-srep]] | Lenovo Advanced BIOS SREP chainload, undervolt, and archival |
 | [[research/yazi]] | Yazi file manager research |
-| research/yazi/keymap-config | Yazi keymap configuration reference |
-| [[research/nix-guides]] | Collection of Nix guides and tutorials |
-| research/nix-guides/2026-05-17-ingested-nix-resources | Ingested Nix learning resources summary |
-| research/nix-guides/xe-iaso-nix-flakes-series | Xe Iaso's Nix Flakes series |
+| [[keymap-config]] | Yazi keymap configuration reference |
+| [[nix-guides]] | Collection of Nix guides and tutorials |
+| [[2026-05-17-ingested-nix-resources]] | Ingested Nix learning resources summary |
+| [[xe-iaso-nix-flakes-series]] | Xe Iaso's Nix Flakes series |
 
 ## Session Artifacts
 

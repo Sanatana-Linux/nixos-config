@@ -18,63 +18,64 @@
 
 > [!Warning]
 >
-> While I hope you can gain from my configuration and have attempted, for my own sake at least, to document what is going on in the configuration as thoroughly as possible, this is my configuration that I use personally and as such it is reasonable to assume it is highly unstable, subject to sudden radical changes in form and function coming after long periods of stagnation and is thus a perpetual a work in progress much as its author.
+> This is my personal NixOS configuration. It changes without notice, breaks between long stretches of stability, and exists to serve my workflow. You're welcome to read through it and borrow ideas, but treat it as a reference, not a template.
 
 ## Hosts
 
-| Host          | Machine               | Description                                     |
-| ------------- | --------------------- | ----------------------------------------------- |
-| `bagalamukhi` | Lenovo Legion 16IRX9H | Primary workstation (NVIDIA + Intel, AwesomeWM) |
-| `matangi`     | Lenovo Legion         | Secondary system                                |
-| `chhinamasta` | Live USB / ISO        | Portable installer and rescue environment       |
+| Host | Machine | Description |
+| ------------- | ----------------------- | ----------------------------------------------- |
+| bagalamukhi | Lenovo Legion 16IRX9H | Primary workstation (NVIDIA + Intel, AwesomeWM) |
+| kamala | AMD desktop (ASUS Pro WS, Ryzen 9) | Desktop workstation (NVIDIA GTX 1080, AwesomeWM) |
+| matangi | Lenovo Legion Pro | Secondary laptop (NVIDIA + Intel, XFCE) |
+| bhairavi | QEMU VM | VM test bed |
+| dhumavati | Raspberry Pi 3 | Headless DNS/ad-blocker (aarch64, Blocky) |
+| chhinamasta | Live USB / ISO | Portable installer and rescue environment |
 
-```bash
+bash
 # Build and switch
-nixos-rebuild --sudo switch --flake .#bagalamukhi
+nixos-rebuild switch --flake .#bagalamukhi --impure --sudo
 
 # Test without switching
-nixos-rebuild --sudo test --flake .#bagalamukhi
+nixos-rebuild test --flake .#bagalamukhi --impure --sudo
 
 # Build ISO
-nix build .#nixosConfigurations.chhinamasta.config.system.build.isoImage
-```
+nix build .#nixosConfigurations.chhinamasta.config.system.build.isoImage --impure
 
-## Module Architecture
 
-The configuration has been refactored from an **activate-by-import** pattern to an **activate-by-enable-option** pattern. Every module now exposes a `config.modules.<category>.<name>.enable` option, making the entire system composable and self-documenting.
+## Module architecture
 
-```
+Every module exposes config.modules.<category>.<name>.enable and guards its configuration behind mkIf. Hosts import all modules but only activate what they need.
+
+
 modules/
   nixos/                        # System-level modules
-    ai/                         # AI/ML tooling (CUDA, etc.)
-    base/                       # Core system defaults
-    desktop/                    # Desktop environments (AwesomeWM, XFCE, Newm)
+    ai/                         # AI/ML tooling (Ollama, CUDA)
+    base/                       # Core system (Nix settings, services)
+    desktop/                    # Desktop environments (AwesomeWM, XFCE)
     environment/                # Environment variables, session
-    hardware/                   # NVIDIA, audio (Pipewire), peripherals
+    hardware/                   # NVIDIA, audio (PipeWire), Lenovo, Bluetooth
     packages/                   # Package collections
-    performance/                # ZRAM, systemd-oomd, tuning
+    performance/                # ZRAM, systemd-oomd, CachyOS kernel
     power/                      # Power management
-    printer/                    # Printing services
-    programs/                   # Thunar, nix-ld, general programs
-    security/                   # Security hardening
+    printer/                    # Printing
+    programs/                   # Thunar, nix-ld, misc programs
+    security/                   # SSH, doas, TPM2
     services/                   # Networking, systemd units, Android
     shell/                      # Shell configuration
-    system/                     # Users, boot, locale
-users/ # User account declarations
-virtualization/ # Waydroid, containers
-home-manager/ # User-level modules (Home Manager)
-    desktop/                    # Per-user desktop config
+    system/                     # Boot, locale, users, virtualization
+  home-manager/                 # User-level modules (Home Manager)
+    desktop/                    # Per-user desktop config (GTK, cursors)
+    environment/                # Per-user env vars
     packages/                   # Per-user package sets
-    programs/                   # Firefox, Neovim, etc.
+    programs/                   # Firefox, Neovim, Kitty, Vesktop
     services/                   # User services
     shell/                      # Zsh, Starship
-    theme.nix                   # Theming
-    xresources.nix              # X resources
-```
+    users/                      # Per-user configs (tlh, smg, user)
 
-Each module follows a consistent structure:
 
-```nix
+Module structure:
+
+nix
 { config, lib, ... }:
 let
   cfg = config.modules.category.name;
@@ -86,7 +87,7 @@ in {
     # ...
   };
 }
-```
+
 
 ## Documentation
 
@@ -94,59 +95,57 @@ in {
 
 ### Quickstart
 
-**[⚡ Installation Quickstart](../.documentation/quickstart.md)** - Single-command installation script + post-install secrets bootstrap
+**[Installation quickstart](../.documentation/quickstart.md)** — single-command install with disko + LUKS2 + TPM2 auto-unlock.
 
-### Installation and Setup
+### Installation and setup
 
-1. [Encrypted Root Setup](../.documentation/encrypted-root.md) - LUKS root partition details.
-1. [Live USB / ISO](../.documentation/live-usb.md) - Building and using the Chhinamasta live environment.
+1. [Encrypted root setup](../.documentation/encrypted-root.md)
+1. [Live USB / ISO](../.documentation/live-usb.md)
 
-### Nix Reference
+### Nix reference
 
-1. [Useful Nix Commands](../.documentation/nix-commands.md) - Command reference informing the nix wrapper script.
-1. [Nix Modules Explained Coherently](../.documentation/Nix_Modules_Explained_Coherently.md) - A walkthrough of how NixOS modules actually work.
-1. [Flakes](../.documentation/FLAKES.md) - Flake concepts and usage.
-1. [flake.nix Walkthrough](../.documentation/flake.nix.md) - Annotated breakdown of this repository's flake.
-1. [Using Repository Templates](../.documentation/using-repository-templates.md) - Dev shell templates and how to use them.
-1. [Searching and Installing Packages](../.documentation/searching-and-installing-packages.md) - Package discovery workflows.
+1. [Nix commands](../.documentation/nix-commands.md)
+1. [Nix modules explained coherently](../.documentation/Nix_Modules_Explained_Coherently.md) — how NixOS modules actually work, from a Reddit post worth saving.
+1. [Flakes](../.documentation/FLAKES.md)
+1. [flake.nix walkthrough](../.documentation/flake.nix.md)
+1. [Repository templates](../.documentation/using-repository-templates.md) — 44 dev shell templates.
+1. [Searching and installing packages](../.documentation/searching-and-installing-packages.md)
 
-### Hardware and Desktop
+### Hardware and desktop
 
-1. [NVIDIA Settings](../.documentation/nvidia-settings.md) - NVIDIA driver and CUDA configuration notes.
-1. [Advanced BIOS for Lenovo Legion](../.documentation/archived/advanced_bios/lenovo-advanced-bios.md) - Archived documentation for the SREP-based Advanced BIOS setup (no longer needed — use the UEFI Firmware Settings entry in GRUB).
+1. [NVIDIA settings](../.documentation/nvidia-settings.md)
+1. [Advanced BIOS for Lenovo Legion](../.documentation/archived/advanced_bios/lenovo-advanced-bios.md) (archived — use the UEFI Firmware Settings entry in GRUB instead).
 
 ### Secrets
 
-1. [Secrets Research](../.documentation/secrets-research.md) - Evaluating secret management approaches.
-1. [Secrets](../.documentation/secrets.md) - Current secrets management strategy.
-1. [SOPS](../.documentation/sops.md) - sops-nix integration details.
+1. [Secrets research](../.documentation/secrets-research.md)
+1. [Secrets](../.documentation/secrets.md)
+1. [SOPS](../.documentation/sops.md)
 
 ### Debugging
 
-1. [Debugging Journal](../.documentation/debugging/index.md) - Logs of problems and mitigations; useful for insight into the process of adjusting to NixOS.
-1. [NVIDIA Reinstallation](../.documentation/debugging/nvidia-reinstallation-nightmare.md)
-1. [CUDA Compatibility](../.documentation/debugging/cuda-compat.md)
-1. [Nix Store Issues](../.documentation/debugging/nix-store-issue.md)
-1. [CPU/Memory Overload](../.documentation/debugging/cpu-mem-overload-install.md)
-1. [Display Manager Troubleshooting](../.documentation/debugging/display-manager.md)
-1. [Zsh Slowdown](../.documentation/debugging/zsh-slowdown.md)
+1. [Debugging journal](../.documentation/debugging/index.md)
+1. [NVIDIA reinstallation](../.documentation/debugging/nvidia-reinstallation-nightmare.md)
+1. [CUDA compatibility](../.documentation/debugging/cuda-compat.md)
+1. [Nix store issues](../.documentation/debugging/nix-store-issue.md)
+1. [CPU/memory overload](../.documentation/debugging/cpu-mem-overload-install.md)
+1. [Display manager troubleshooting](../.documentation/debugging/display-manager.md)
+1. [Zsh slowdown](../.documentation/debugging/zsh-slowdown.md)
 1. [Systemd VConsole](../.documentation/debugging/systemd-vconsole-setup-font.md)
-1. [GCC Compilation](../.documentation/debugging/gcc-cannot-compile-during-rebuild.md)
-1. [Not Enough Memory](../.documentation/debugging/not-enough-memory.md)
-1. [Annoying Permissions](../.documentation/debugging/annoying-permissions-errors.md)
+1. [GCC compilation](../.documentation/debugging/gcc-cannot-compile-during-rebuild.md)
+1. [Not enough memory](../.documentation/debugging/not-enough-memory.md)
+1. [Annoying permissions](../.documentation/debugging/annoying-permissions-errors.md)
 1. [Neovim](../.documentation/debugging/nvim.md)
 
 ### Credits
 
-1. [Inspiration and Credits](../.documentation/credits.md) - Those who have inadvertently helped along in this process either as inspiration or through careful examination of their implementations.
+1. [Inspiration and credits](../.documentation/credits.md)
 
-## Swarm Engineering
+## Swarm engineering
 
-The module refactoring -- migrating dozens of NixOS and Home Manager modules from the legacy activate-by-import pattern to the enable-option pattern -- was carried out using **swarm engineering**, an agentic AI workflow where multiple specialized coding agents operate in parallel on isolated worktrees, each tackling a discrete subtask with built-in review gates.
+The module refactoring — migrating dozens of NixOS and Home Manager modules from activate-by-import to enable-by-option — was done with swarm engineering: multiple coding agents working in parallel on isolated worktrees, each handling one module conversion with a review gate before merge.
 
-This approach considerably reduced the tedium and error-prone nature of porting a large number of files and configurations from one module paradigm to another. The kind of work involved -- mechanical yet context-sensitive, repetitive yet requiring consistency across many files -- is exactly the sort of refactoring that is hard to test incrementally and easy to get subtly wrong by hand. Swarm orchestration made it tractable: each module conversion was an atomic unit of work, independently verifiable, with an agent-reviewer loop catching regressions before they merged.
-
-It helped that the agents used in this project were defined with Nix-language-specific expertise (see [AGENTS.md](../AGENTS.md)), and that recent Claude and Gemini models appear to have been trained on enough modern Nix code to handle it competently. This is noteworthy because Nix -- especially in the context of system configuration via flakes -- has historically been a pain point for LLMs: a niche use of a niche language with sparse training data and idiosyncratic patterns. The current generation of models has closed that gap enough to be genuinely useful for this kind of structured refactoring work.
+The work was mechanical but context-sensitive. Every file needed the same structural change, but each one had different options, different cross-module dependencies, and different ways to get subtly wrong. Agents handled the repetition; review gates caught the regressions. The agents carried Nix-specific prompts (see [AGENTS.md](../AGENTS.md)), and current Claude and Gemini models handle Nix well enough to do this kind of structured refactoring without constant hand-holding.
 
 <figure>
 <img src = "./assets/nix-trinity.svg" alt="Nix Trinity" width="100%" height="100%" align="center">

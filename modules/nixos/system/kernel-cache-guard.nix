@@ -24,12 +24,22 @@ with lib; let
       fail=0
       for p in "$@"; do
         hash="$(basename "$p" | cut -c1-32)"
-        if curl -fsS --max-time 20 -o /dev/null "$cache/$hash.narinfo"; then
-          echo "cached   $p"
-        else
-          echo "MISSING  $p" >&2
-          fail=1
-        fi
+        code=0
+        curl -fsS --max-time 20 -o /dev/null "$cache/$hash.narinfo" || code=$?
+        case "$code" in
+          0)
+            echo "cached   $p"
+            ;;
+          # 6 = name not resolved, 7 = connect failed. At boot this is the
+          # network not being up yet, not a missing path; the timer retries.
+          6 | 7)
+            echo "deferred $p (cache unreachable, will retry)" >&2
+            ;;
+          *)
+            echo "MISSING  $p" >&2
+            fail=1
+            ;;
+        esac
       done
       if [ "$fail" -ne 0 ]; then
         echo "A kernel path is not on $cache. Switching now would compile it." >&2
@@ -70,6 +80,11 @@ in {
       serviceConfig = {
         Type = "oneshot";
         ExecStart = "${check}/bin/kernel-cache-check ${escapeShellArgs (map toString kernelPaths)}";
+        # Boot-time races with the network resolve themselves instead of
+        # leaving a failed unit in the journal.
+        Restart = "on-failure";
+        RestartSec = 60;
+        StartLimitIntervalSec = 0;
       };
     };
 

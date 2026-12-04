@@ -44,6 +44,8 @@
       yazi.enable = true;
       vesktop.enable = true;
       neovim.enable = true;
+      # alt+o opens recent sessions as kitty tabs, one tab per project.
+      opencodeClusters.enable = true;
     };
     services = {
       gnome-keyring = {

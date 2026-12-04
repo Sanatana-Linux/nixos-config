@@ -153,11 +153,31 @@ in {
   };
 
   config = mkIf config.modules.system.boot.enable {
+    # Exposes pkgs.cachyosKernels from the nix-cachyos-kernel flake. The
+    # overlay only adds that attribute; it does not replace the package set.
+    # It is applied on every host but never resolved on aarch64, because
+    # nothing there reads pkgs.cachyosKernels (the kernelPackages definition
+    # below is guarded), and the attribute is lazy.
+    nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];
+
     boot = {
       tmp.cleanOnBoot = true;
 
-      # Standard kernel from nixpkgs. Hydra builds substitutes, so updates are fast.
-      kernelPackages = pkgs.linuxPackages_latest;
+      # CachyOS BORE kernel on x86_64. BORE (Burst-Oriented Response
+      # Enhancer) is what makes it feel responsive under load. It is not in
+      # nixpkgs, so it comes from the nix-cachyos-kernel flake's `release`
+      # branch, whose kernels lantian's Hydra cache prebuilds — including the
+      # matching NVIDIA driver, which Hydra cannot cache because it is unfree.
+      # aarch64 hosts (dhumavati) keep the nixos-hardware raspberry-pi profile
+      # kernel, which sets this with mkDefault; a plain definition here would
+      # override it and boot a kernel with no Pi support.
+      kernelPackages =
+        mkIf (!pkgs.stdenv.hostPlatform.isAarch64)
+        pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
+
+      # Fallback if the CachyOS cache ever goes away: Hydra-built, permanent,
+      # no third-party trust. Trades BORE for cache stability.
+      # kernelPackages = mkIf (!pkgs.stdenv.hostPlatform.isAarch64) pkgs.linuxPackages_xanmod_latest;
 
       blacklistedKernelModules = ["nouveau"];
 

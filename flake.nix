@@ -88,6 +88,13 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # CachyOS kernels. Deliberately does NOT follow our nixpkgs: the lantian
+    # Hydra cache only holds builds made with this flake's own pinned revision,
+    # and the overlay's derivation hashes are keyed to it. The `release` branch
+    # only advances after Hydra has built and cached the kernel, so pinning to
+    # it is what keeps a switch a download rather than a compile.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs = {

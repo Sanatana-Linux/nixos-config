@@ -2,6 +2,7 @@
   imports = [
     ./boot.nix
     ./cron.nix
+    ./kernel-cache-guard.nix
     ./sleep.nix
     ./systemd.nix
     ./networking

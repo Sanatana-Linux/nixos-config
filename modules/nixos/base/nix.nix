@@ -200,6 +200,15 @@ in {
     };
     nix.daemonIOSchedPriority = 4;
 
+    # CPUWeight only divides CPU under contention. SCHED_IDLE goes further:
+    # build threads yield to *any* normal-priority task immediately, so the
+    # desktop never waits behind a compiler and builds soak up only genuinely
+    # idle cores. This is the "use spare compute" half of the trade — builds
+    # finish later when you are working, at full speed when you are not.
+    # "batch" is the softer middle ground if builds stall too much under load.
+    nix.daemonCPUSchedPolicy = "idle";
+    nix.daemonIOSchedClass = "idle";
+
     # Use tmpfs for /tmp to reduce NVMe writes and heat
     boot.tmp.useTmpfs = true;
   };

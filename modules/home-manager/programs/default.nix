@@ -7,7 +7,6 @@
     ./gpg.nix
     ./kitty.nix
     ./neovim.nix
-    ./opencode-clusters.nix
     ./vesktop.nix
     ./yazi
   ];

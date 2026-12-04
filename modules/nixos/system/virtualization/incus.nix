@@ -57,6 +57,63 @@ in {
       };
     };
 
+    archivePool = {
+      enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = "Create the cold-tier pool on the LUKS-encrypted 2 TB /archive disk.";
+      };
+      name = mkOption {
+        type = types.str;
+        default = "archive";
+        description = "Name of the archive pool.";
+      };
+      source = mkOption {
+        type = types.str;
+        default = "/archive/incus";
+        description = "btrfs directory for the archive pool, inside the /archive LUKS mount.";
+      };
+    };
+
+    tails = {
+      enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = ''
+          Install the `tails` command: a throwaway Tails VM that is created
+          ephemeral, so stopping it destroys the machine and the next `tails up`
+          boots a clean one from the ISO. The ISO path is a default only —
+          `tails up /path/to/image.iso` overrides it per run because Tails
+          releases change.
+        '';
+      };
+      iso = mkOption {
+        type = types.str;
+        default = "/var/lib/incus/iso/tails.iso";
+        description = "Path to the Tails ISO the VM boots from.";
+      };
+      name = mkOption {
+        type = types.str;
+        default = "tails";
+        description = "Name of the ephemeral Incus instance.";
+      };
+      cpus = mkOption {
+        type = types.int;
+        default = 2;
+        description = "vCPUs for the Tails VM.";
+      };
+      memory = mkOption {
+        type = types.str;
+        default = "4GiB";
+        description = "Memory limit for the Tails VM.";
+      };
+      profile = mkOption {
+        type = types.str;
+        default = "default";
+        description = "Incus profile the Tails VM is created with.";
+      };
+    };
+
     adminUsers = mkOption {
       type = types.listOf types.str;
       default = [];
@@ -103,6 +160,13 @@ in {
               config = {
                 source = cfg.bulkPool.source;
               };
+            }
+            ++ optional cfg.archivePool.enable {
+              name = cfg.archivePool.name;
+              driver = "btrfs";
+              config = {
+                source = cfg.archivePool.source;
+              };
             };
 
           networks = [
@@ -112,6 +176,7 @@ in {
               config = {
                 "ipv4.address" = "10.42.0.1/24";
                 "ipv4.nat" = "true";
+                "ipv4.dhcp.ranges" = "10.42.0.100-10.42.0.254";
                 "ipv6.address" = "none";
               };
             }
@@ -197,16 +262,27 @@ in {
 
     networking.firewall.allowedTCPPorts = [8443];
 
-    # The bulk pool lives on /data; preseed must not run before it is mounted.
-    systemd.services.incus-preseed.unitConfig.RequiresMountsFor = ["/data" "/var/lib/incus"];
+    # The pools live on /data and /archive; preseed must not run before those
+    # are mounted, and /var/lib/incus is where the daemon keeps its state.
+    systemd.services.incus-preseed.unitConfig.RequiresMountsFor = ["/data" "/archive" "/var/lib/incus"];
 
     users.users = genAttrs cfg.adminUsers (_: {
       extraGroups = ["incus-admin"];
     });
 
-    environment.systemPackages = with pkgs; [
-      incus
-      incus-compose
-    ];
+    # ISO drop for the throwaway Tails VM; `tails up` refuses to run if the
+    # image is not here, so an empty directory is the honest default state.
+    systemd.tmpfiles.rules = ["d /var/lib/incus/iso 0755 root root - -"];
+
+    environment.systemPackages =
+      [pkgs.incus-compose]
+      ++ optional cfg.tails.enable (pkgs.writeShellScriptBin "tails" ''
+        export TAILS_NAME=${escapeShellArg cfg.tails.name}
+        export TAILS_ISO=${escapeShellArg cfg.tails.iso}
+        export TAILS_CPUS=${escapeShellArg (toString cfg.tails.cpus)}
+        export TAILS_MEMORY=${escapeShellArg cfg.tails.memory}
+        export TAILS_PROFILE=${escapeShellArg cfg.tails.profile}
+        exec ${pkgs.bash}/bin/bash ${./tails.sh} "$@"
+      '');
   };
 }

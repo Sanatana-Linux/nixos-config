@@ -63,6 +63,12 @@
         enable = true;
         # networkmanager.enable = false;
         hostName = "bagalamukhi";
+        # On the dreadnet-ap SSID (dhumavati's LAN) and on wired ethernet,
+        # resolve through dhumavati. Other networks are left on DHCP.
+        lanDns = {
+          enable = true;
+          match = ["*dreadnet*"];
+        };
         wifi = {
           # Randomized station MAC, stable per network so the mesh keeps its
           # roaming state. Module default is off.

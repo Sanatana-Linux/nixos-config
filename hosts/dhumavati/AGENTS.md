@@ -1,8 +1,8 @@
 # dhumavati
 
 ## Purpose
-Raspberry Pi 3 Model B (BCM2837, AArch64), 32 GB SD card. Headless AdGuard
-Home DNS adblocking server for the LAN. Built remotely from bagalamukhi;
+Raspberry Pi 3 Model B (BCM2837, AArch64), 32 GB SD card. Headless Blocky DNS
+resolver and ad-blocker for the LAN. Built remotely from bagalamukhi;
 hardware-configuration.nix is a starter that must be regenerated on the Pi
 before first switch.
 
@@ -10,7 +10,7 @@ before first switch.
 
 | File | Description |
 |------|-------------|
-| `default.nix` | Host config — imports hardware-configuration, sops, user tlh; enables AdGuard Home DNS blocking, extlinux boot, Raspberry Pi firmware |
+| `default.nix` | Host config — imports hardware-configuration, sops, user tlh; enables Blocky DNS blocking, extlinux boot, Raspberry Pi firmware |
 | `hardware-configuration.nix` | Starter hardware config — ext4 root + FAT32 firmware partition, aarch64-linux. UUIDs/labels must be regenerated on the target |
 | `sops.nix` | sops-nix wiring — same repo age key as bagalamukhi/kamala; no TPM on the Pi |
 
@@ -25,12 +25,14 @@ before first switch.
 - Use `inputs.nixos-hardware.nixosModules.raspberry-pi-3` for the Pi 3 downstream kernel and board defaults
 - No desktop, no Stylix, no NVIDIA/Intel/AMD hardware modules — headless
 - `hardware-configuration.nix` is a starter; regenerate on the target with `nixos-generate-config --show-hardware-config` before first switch
-- AdGuard Home (`services.adguardhome`) provides network-wide DNS ad blocking on port 53, web UI on port 3000
+- Blocky (`services.blocky`) is the LAN resolver on port 53, with its web UI on
+  port 4000 and the gateway as upstream. It replaces AdGuard Home; the
+  `modules.system.networking.adguard` option was removed from the repo.
 - Build remotely: `nixos-rebuild switch --flake .#dhumavati --impure --sudo` (run on the Pi after copying the flake)
 
 ### Module enables
 - `modules.system.performance.default.enable = true` (oomd + zram, no undervolt)
-- `services.adguardhome.enable = true` — DNS adblocker
+- `services.blocky.enable = true` — DNS resolver + ad-blocker
 - `services.avahi.enable = true` — mDNS for `dhumavati.local`
 - `users.tlh.enable = true` — primary user
 

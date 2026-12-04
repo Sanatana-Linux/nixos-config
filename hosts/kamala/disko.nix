@@ -6,17 +6,19 @@
 # WARNING: this WIPES the disks declared below and nothing else.
 #
 #   nvme0n1 (970 EVO …574756N)  ->  512M ESP (/boot/efi) + 1G /boot + LUKS2 root (ext4 /)
-#   sdc     (Seagate 2TB)       ->  LUKS2 data       (ext4  /home/tlh/Data)
+#   sdc     (Seagate 2TB)       ->  LUKS2 data       (btrfs /archive)
 #   nvme1n1 (970 EVO …545721D)  ->  LUKS2 containers (btrfs /var/lib/incus)
 #
 # /data (2 TB Toshiba) and /backup (3 TB Hitachi) are deliberately NOT here.
-# /data is a restic source and /backup holds the repository; both are created
-# by hand and mounted from hosts/kamala/default.nix. disko wipes what it owns,
-# so a reinstall must not be able to reach either one.
+# /data carries the SMB share and the bulk Incus pool, /backup holds the
+# archives; both are created by hand and mounted from
+# hosts/kamala/default.nix. disko wipes what it owns, so a reinstall must not
+# be able to reach either one.
 #
-# BOTH LUKS volumes are formatted from the SAME passphrase file
-# (/root/luks.key) so disko asks for NOTHING and the two share one password.
-# Create it on the live ISO before running disko:
+# ALL THREE LUKS volumes use the same passphrase file (/root/luks.key) so disko
+# asks for NOTHING and they share one password; `cryptcontainers` instead reads
+# /etc/cryptkeys/luks.key from the initrd, so it never prompts. Create the
+# /root file on the live ISO before running disko:
 #
 #   printf '%s' 'YOUR-PASSPHRASE' > /root/luks.key && chmod 600 /root/luks.key
 #
@@ -73,6 +75,10 @@
       };
     };
 
+    # Third tier: the 2 TB Seagate that used to hold /home/tlh/Data. It is
+    # LUKS2 and now carries a btrfs pool instead of an ext4 mount, so Incus
+    # gets snapshot/clone support on the cold tier. The old /home/tlh/Data
+    # contents were moved to /backup and the leftover symlinks were dropped.
     data = {
       type = "disk";
       device = "/dev/disk/by-id/ata-ST2000LM003_HN-M201RAD_S362J9AG918066";
@@ -89,9 +95,14 @@
               crypttabExtraOpts = ["tpm2-device=auto"];
             };
             content = {
-              type = "filesystem";
-              format = "ext4";
-              mountpoint = "/home/tlh/Data";
+              type = "btrfs";
+              extraArgs = ["-f"];
+              subvolumes = {
+                "@archive" = {
+                  mountpoint = "/archive";
+                  mountOptions = ["compress=zstd:3" "noatime"];
+                };
+              };
             };
           };
         };

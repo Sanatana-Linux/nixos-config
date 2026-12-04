@@ -16,6 +16,7 @@ Per-host NixOS configuration directories. Each host has its own `default.nix` th
 | `matangi/default.nix` | Sara's laptop (Lenovo Legion Pro, user: smg) |
 | `dhumavati/default.nix` | Raspberry Pi 3 headless DNS server (user: tlh) |
 | `chhinamasta/default.nix` | Live USB ISO (user: user) |
+| `dockerhost/default.nix` | Image-only NixOS system container for Docker workloads; not a `nixosConfigurations` host |
 
 ## Subdirectories
 
@@ -27,6 +28,7 @@ Per-host NixOS configuration directories. Each host has its own `default.nix` th
 | `matangi/` | Sara's laptop with NVIDIA (see `matangi/AGENTS.md`) |
 | `dhumavati/` | Raspberry Pi 3 headless DNS/ad-blocker (aarch64, see `dhumavati/AGENTS.md`) |
 | `chhinamasta/` | Live ISO builder (see `chhinamasta/AGENTS.md`) |
+| `dockerhost/` | Incus system container image that runs Docker (SearXNG); built with `nix build .#packages.x86_64-linux.dockerhost` |
 
 ## For AI Agents
 

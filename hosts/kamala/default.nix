@@ -53,19 +53,28 @@
       networking = {
         enable = true;
         hostName = "kamala";
-        # Wired desktop. The WiFi knobs below are inert without a radio but
-        # are kept for parity with the rest of the fleet; NetworkManager
-        # still owns the wired interface.
+        # Wired desktop — always on the LAN dhumavati serves. Ignore the
+        # router's public fallbacks and resolve through Blocky only.
+        lanDns.enable = true;
         wifi = {
           randomMac = true;
           powersave = false;
         };
       };
       virtualization = {
-        docker = {
+        # Docker does not run on the host. It runs in the NixOS VM that
+        # modules.system.virtualization.dockerVm builds and Incus starts.
+        docker.enable = false;
+        incus = {
           enable = true;
-          rootless = true;
-          nvidia = true;
+          ui.enable = true;
+          adminUsers = ["tlh"];
+        };
+        dockerVm = {
+          enable = true;
+          cpus = 6;
+          memory = "12GiB";
+          diskSize = 122880;
         };
         virt-manager.enable = true;
         quickemu.enable = true;
@@ -81,7 +90,9 @@
           enable = true;
           binfmt = true;
         };
-        searxng.enable = true;
+        # SearXNG is a Docker image; it lives in the Incus docker guest, not
+        # on the host.
+        searxng.enable = false;
         thunar.enable = true;
         browsers = {
           googleChrome = true;
@@ -294,8 +305,9 @@
           # package lacks sm_61 kernels and dies with "no kernel image available
           # for this device" at runtime.
           capabilities = ["6.1"];
-          # Generates the CDI spec at boot so `docker run --gpus all` and
-          # CDI-referencing pods get GPU access.
+          # Generates the CDI spec and installs the NVIDIA container
+          # toolkit. Docker is off on the host; the toolkit stays because
+          # Incus/other runtimes can consume the same spec and driver paths.
           containerRuntime = true;
         };
         lact.enable = true;
@@ -347,6 +359,9 @@
       };
       ethernet.cloned-mac-address = "d4:5d:64:d7:6d:2c";
       ipv4.method = "auto";
+      # Never take the router's public fallbacks; dhumavati is the LAN resolver.
+      ipv4.ignore-auto-dns = "true";
+      ipv4.dns = "192.168.1.230";
       ipv6.method = "auto";
     };
 
@@ -460,14 +475,14 @@
   # the system needs to reach multi-user lives on it. Without these, a missing
   # or slow-enumerating disk parks stage 1 on the device unit until systemd's
   # 90 s DefaultDeviceTimeoutSec expires, then drops to the emergency shell.
-  # `nofail` keeps systemd-cryptsetup@cryptcontainers and the /var/lib/docker
+  # `nofail` keeps systemd-cryptsetup@cryptcontainers and the /var/lib/incus
   # mount from failing cryptsetup.target / the boot transaction, and the short
   # device timeout bounds the wait when the disk is absent entirely.
   boot.initrd.luks.devices.cryptcontainers = {
     crypttabExtraOpts = ["nofail" "x-systemd.device-timeout=10s"];
   };
 
-  fileSystems."/var/lib/docker".options = [
+  fileSystems."/var/lib/incus".options = [
     "nofail"
     "x-systemd.device-timeout=10s"
     "x-systemd.mount-timeout=10s"
@@ -511,7 +526,7 @@
     ];
   };
 
-  environment.systemPackages = [pkgs.btrfs-progs pkgs.restic];
+  environment.systemPackages = [pkgs.btrfs-progs];
 
   # Monthly btrfs scrub catches bitrot on the two data disks.
   services.btrfs.autoScrub = {
@@ -538,19 +553,51 @@
       };
     };
 
-    # Deduplicated, encrypted snapshots of the working data and /data.
-    restic.backups.main = {
-      repository = "/backup/restic/main";
-      passwordFile = "/etc/restic/password";
-      paths = ["/home/tlh/Data" "/data"];
-      initialize = true;
-      pruneOpts = ["--keep-daily 7" "--keep-weekly 4" "--keep-monthly 6"];
-      timerConfig = {OnCalendar = "*-*-* 00:00:00";};
+    # Restic is cancelled for now. It was backing up /home/tlh/Data and /data
+    # onto /backup on the same machine — same box, same PSU, same week; no
+    # protection against the failures that actually happen. The repository is
+    # intact at /backup/restic/main and still restorable via
+    # /backup/restic-access.sh. Re-enable only when the repo lives off-box.
+    #
+    # A one-shot rescued the files that had been deleted from /home/tlh/Data:
+    # /home/tlh/restic-recovery (unique content, 31 GiB, deduped against disk).
+
+    # Authenticated LAN share for the storage disk.
+    samba = {
+      enable = true;
+      openFirewall = true;
+      settings = {
+        global = {
+          "server string" = "kamala storage";
+          "workgroup" = "WORKGROUP";
+          "security" = "user";
+          "map to guest" = "never";
+          "server min protocol" = "SMB2";
+          "usershare allow guests" = "no";
+          "publish shares" = "yes";
+        };
+        share = {
+          path = "/data/share";
+          comment = "kamala storage";
+          browseable = "yes";
+          "read only" = "no";
+          "valid users" = "tlh";
+          "create mask" = "0644";
+          "directory mask" = "0755";
+          "force group" = "users";
+        };
+      };
     };
   };
 
-  # restic must not run before its source/backup volumes are mounted.
-  systemd.services."restic-backups-main".unitConfig.RequiresMountsFor = ["/backup"];
+  # The share root lives on the empty 2 TB disk; the Incus bulk pool sits
+  # beside it at /data/incus so VM images never show up in the SMB share. The
+  # cold tier gets the same treatment on /archive.
+  systemd.tmpfiles.rules = [
+    "d /data/share 0775 tlh users - -"
+    "d /data/incus 0700 root root -"
+    "d /archive/incus 0700 root root -"
+  ];
 
   system.stateVersion = "24.11";
 }

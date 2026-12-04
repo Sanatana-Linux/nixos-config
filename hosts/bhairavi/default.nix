@@ -35,7 +35,8 @@
       networking = {
         enable = true;
         hostName = "bhairavi";
-        quad9.enable = true;
+        # On the same LAN as dhumavati: resolve through Blocky, not Quad9.
+        lanDns.enable = true;
       };
       virtualization = {
         docker = {

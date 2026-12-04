@@ -1,0 +1,19 @@
+use_default_settings: true
+
+general:
+  instance_name: "SearXNG"
+  enable_metrics: false
+
+server:
+  image_proxy: true
+  method: "GET"
+  limiter: false
+  public_instance: false
+
+search:
+  safe_search: 0
+  autocomplete: "google"
+  default_lang: "auto"
+  formats:
+    - html
+    - json

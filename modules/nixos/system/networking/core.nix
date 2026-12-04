@@ -89,7 +89,7 @@ with lib; {
     # did not discover WiFi modules on this hardware.
     networking.networkmanager = mkIf config.modules.system.networking.networkmanager.enable {
       enable = true;
-      unmanaged = ["docker0" "rndis0"];
+      unmanaged = ["docker0" "rndis0" "incusbr0" "lxcbr0"];
       wifi = {
         powersave = config.modules.system.networking.wifi.powersave;
         scanRandMacAddress = config.modules.system.networking.wifi.randomMac;

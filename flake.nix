@@ -134,7 +134,12 @@
     # Flake Templates Easing the  Development Process and Taking Advantage of Nix in It
     templates = import ./templates;
     # Packages themselves
-    packages = forAllSystems (system: import ./pkgs {pkgs = nixpkgs.legacyPackages.${system};});
+    packages = forAllSystems (
+      system: let
+        pkgs = nixpkgs.legacyPackages.${system};
+      in
+        import ./pkgs {inherit pkgs;}
+    );
 
     # Development Environment for This Project, Most Useful During Fresh Installs
     devShells = forAllSystems (

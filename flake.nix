@@ -64,6 +64,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Umbriel Wayland compositor (Noctalia). Tracks the `cachix` branch: CI
+    # only advances it after a successful cache upload, so a switch downloads
+    # prebuilt binaries instead of compiling the compositor. nixpkgs is
+    # deliberately NOT followed: the cache is keyed to the nixpkgs revision
+    # Umbriel was built against, and following ours would invalidate it.
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
     sharabha-gtk = {
       url = "github:Sanatana-Linux/sharabha-gtk-theme";
       inputs.nixpkgs.follows = "nixpkgs";

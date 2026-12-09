@@ -119,6 +119,7 @@
           enable = true;
           greeter = "ganapati";
         };
+        umbriel.enable = true;
       };
       performance = {
         default.enable = true;

@@ -9,6 +9,7 @@ in {
   imports = [
     ./awesome.nix
     ./gtk.nix
+    ./umbriel
     ./x11
   ];
 

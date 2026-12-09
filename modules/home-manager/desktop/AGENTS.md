@@ -12,6 +12,7 @@ Home-manager desktop environment modules. Configures AwesomeWM symlink to the ex
 |------|-------------|
 | `default.nix` | Aggregates awesome, gtk, and x11 sub-modules; auto-enables `modules.desktop.gtk` via `mkDefault` |
 | `awesome.nix` | Symlinks `~/.config/awesome` to `/etc/nixos/external/awesome` via home-manager activation |
+| `umbriel/` | Umbriel Wayland session user config (submodule per concern: layout, input, keybinds, rules, general); translated from the AwesomeWM setup |
 | `gtk.nix` | GTK2/3/4 theme config, cursor theme (phinger-cursors-light), Qt integration, dconf settings — uses `mkForce` to override Stylix |
 
 ## Subdirectories

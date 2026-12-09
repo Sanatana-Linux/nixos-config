@@ -38,7 +38,7 @@ in {
     stylix = {
       enable = true;
 
-      base16Scheme = "${./../../../external/base16_monokai_pro/base16-sanatana-linux.yml}";
+      base16Scheme = "${./../../../external/base16_monokai_pro/base16-sanatana-linux.yaml}";
 
       polarity = "dark";
 

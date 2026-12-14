@@ -2,10 +2,6 @@
 	path = external/nvim
 	url = https://github.com/Thomashighbaugh/nvim-forge
 	branch = main
-[submodule "external/firefox"]
-	path = external/firefox
-	url = https://github.com/Thomashighbaugh/firefox
-	branch = master
 [submodule "external/awesome"]
 	path = external/awesome
 	url = https://github.com/Sanatana-Linux/nixos-awesomewm
@@ -20,9 +16,12 @@
 [submodule "external/sharabha-gtk-theme"]
 	path = external/sharabha-gtk-theme
 	url = https://github.com/Sanatana-Linux/sharabha-gtk-theme.git
-[submodule "external/lightdm-greeter-ganapati"]
-	path = external/lightdm-greeter-ganapati
-	url = https://github.com/Sanatana-Linux/lightdm-greeter-ganapati.git
 [submodule "external/new-albion-grub2-themes"]
 	path = external/new-albion-grub2-themes
 	url = https://github.com/Sanatana-Linux/new-albion-grub2-themes
+[submodule "external/pyrefox"]
+	path = external/pyrefox
+	url = https://github.com/Sanatana-Linux/pyrefox
+[submodule "external/mandir"]
+	path = external/mandir
+	url = https://github.com/Sanatana-Linux/mandir

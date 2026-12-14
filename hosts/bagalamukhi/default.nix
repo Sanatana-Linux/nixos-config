@@ -115,10 +115,14 @@
       };
       desktop = {
         awesomewm.enable = true;
-        lightdm = {
+        # mandir is the default compositor + desktop shell (mshell), with
+        # its mlogind greeter replacing ReGreet/greetd. AwesomeWM stays
+        # selectable in the greeter next to mandir and Umbriel.
+        mandir = {
           enable = true;
-          greeter = "ganapati";
+          greeter.enable = true;
         };
+        regreet.enable = false;
         umbriel.enable = true;
       };
       performance = {
@@ -315,6 +319,11 @@
     stylix.enable = true;
   };
 
+  # Pyrefox carries the userChrome theme inside the browser binary, so it
+  # replaces the stock Firefox package outright — no profile chrome symlink.
+  home-manager.users.tlh.modules.programs.firefox.package =
+    inputs.pyrefox.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
   # Host-specific display configuration
   services.xserver = {
     enable = true;
@@ -334,7 +343,9 @@
   };
 
   services = {
-    displayManager.defaultSession = "none+awesome";
+    # mandir-uwsm is also mkForce-set by the mandir desktop module; this
+    # plain assignment documents the intended default session.
+    displayManager.defaultSession = "mandir-uwsm";
     # mDNS so `ssh kamala.local` (and avahi-browse) resolves the AMD
     # desktop from this machine without a DNS or /etc/hosts entry.
     avahi = {

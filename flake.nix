@@ -54,13 +54,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+    # Pyrefox: Linux-only Firefox fork with the userChrome theme compiled in.
+    # nixpkgs is deliberately NOT followed: the fork pins the Firefox 161.0
+    # source and builds it with the buildMozillaMach from the nixpkgs revision
+    # it was written against.
+    pyrefox = {
+      url = "github:Sanatana-Linux/pyrefox";
     };
 
-    greeter-ganapati = {
-      url = "github:Sanatana-Linux/lightdm-greeter-ganapati";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -88,6 +91,15 @@
 
     om = {
       url = "github:Sanatana-Linux/om";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # mandir — Sanatana Linux Wayland compositor + mshell desktop. The
+    # source also lives in the external/mandir submodule (same pin
+    # discipline as om/pyrefox: github input here, submodule for direct
+    # source access). Built against this repo's nixpkgs.
+    mandir = {
+      url = "github:Sanatana-Linux/mandir";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -232,7 +244,6 @@
           inputs.nixos-hardware.nixosModules.lenovo-legion-16irx9h
           inputs.nix-index-database.nixosModules.nix-index
           inputs.home-manager.nixosModules.home-manager
-          inputs.greeter-ganapati.nixosModules.default
           inputs.om.nixosModules.om
           ./modules/nixos
           {
@@ -269,7 +280,6 @@
           inputs.nixos-hardware.nixosModules.asus-pro-ws-x570-ace
           inputs.nix-index-database.nixosModules.nix-index
           inputs.home-manager.nixosModules.home-manager
-          inputs.greeter-ganapati.nixosModules.default
           inputs.om.nixosModules.om
           ./modules/nixos
           {
@@ -300,7 +310,6 @@
           inputs.nur.modules.nixos.default
           inputs.nixos-hardware.nixosModules.lenovo-legion-16irx9h
           inputs.home-manager.nixosModules.home-manager
-          inputs.greeter-ganapati.nixosModules.default
           inputs.om.nixosModules.om
           ./modules/nixos
           {
@@ -328,7 +337,6 @@
           inputs.nur.modules.nixos.default
           inputs.home-manager.nixosModules.home-manager
           inputs.nixos-generators.nixosModules.all-formats
-          inputs.greeter-ganapati.nixosModules.default
           inputs.om.nixosModules.om
           ./modules/nixos
           {
@@ -370,7 +378,6 @@
           inputs.stylix.nixosModules.stylix
           releaseCheckOverrides
           inputs.home-manager.nixosModules.home-manager
-          inputs.greeter-ganapati.nixosModules.default
           inputs.om.nixosModules.om
           ./modules/nixos
           {
@@ -417,7 +424,6 @@
           releaseCheckOverrides
           inputs.nur.modules.nixos.default
           inputs.home-manager.nixosModules.home-manager
-          inputs.greeter-ganapati.nixosModules.default
           inputs.om.nixosModules.om
           ./modules/nixos
           {

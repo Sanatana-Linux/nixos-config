@@ -140,6 +140,11 @@ in {
           [
             "https://cache.nixos.org?priority=10"
             "https://nix-community.cachix.org"
+            # nix-cachyos-kernel's cache. The flake declares it in its own
+            # nixConfig, but Nix only honours the top-level flake's nixConfig,
+            # so without this line every kernelPackages switch is a local LTO
+            # compile instead of a download.
+            "https://cache.lantian.pub/lantian"
             "https://nixpkgs-unfree.cachix.org"
             "https://pre-commit-hooks.cachix.org"
             # CUDA binary cache. The legacy cuda-maintainers.cachix.org cache was
@@ -150,6 +155,11 @@ in {
             "https://nix-gaming.cachix.org"
             "https://comfyui.cachix.org"
             "https://cache.numtide.com"
+            # Pyrefox (Sanatana-Linux's Firefox fork) CI cache. Same reason as
+            # the kernel cache above: the fork declares the cache in its own
+            # flake's nixConfig, which a non-top-level flake cannot apply, so
+            # without this line every switch recompiles Gecko locally.
+            "https://sanatana.cachix.org"
           ]
           ++ cfg.extraCaches;
 
@@ -158,6 +168,7 @@ in {
           [
             "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
             "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+            "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
             "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
             "pre-commit-hooks.cachix.org-1:Pkk3Panw5AW24TOv6kz3PvLhlH8puAsJTBbOPmBo7Rc="
             "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
@@ -165,6 +176,7 @@ in {
             "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
             "comfyui.cachix.org-1:33mf9VzoIjzVbp0zwj+fT51HG0y31ZTK3nzYZAX0rec="
             "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+            "sanatana.cachix.org-1:YXb0Q235dWcb97bUPozBPu6fsDR7by+mOJI0OmKvj3Y="
           ]
           ++ cfg.extraTrustedKeys;
       };

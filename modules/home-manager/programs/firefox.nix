@@ -9,38 +9,16 @@ with lib; let
   cfg = config.modules.programs.firefox;
   profile = config.home.username;
 
-  # Map variant to desktop file name, binary name, and WM class
-  # stable → firefox, beta → firefox-beta, devedition → firefox-devedition, nightly → firefox-nightly
-  firefoxSuffix =
+  # Map variant to the fallback binary name. The real name comes from the
+  # package: stock Firefox reports `firefox`, pyrefox reports `pyrefox`.
+  # stable → firefox, beta → firefox-beta, devedition → firefox-devedition,
+  # nightly → firefox-nightly
+  defaultFirefoxBinary =
     if cfg.variant == "stable"
-    then ""
-    else "-${cfg.variant}";
-  firefoxDesktopName = "firefox${firefoxSuffix}.desktop";
-  firefoxBinaryName = "firefox${firefoxSuffix}";
-
-  firefox-with-autoconfig =
-    (cfg.package.override {
-      extraPrefsFiles = [
-        (builtins.fetchurl {
-          url = "https://raw.githubusercontent.com/MrOtherGuy/fx-autoconfig/master/program/config.js";
-          sha256 = "1mx679fbc4d9x4bnqajqx5a95y1lfasvf90pbqkh9sm3ch945p40";
-        })
-      ];
-    })
-    .overrideAttrs (oldAttrs: {
-      buildCommand =
-        (oldAttrs.buildCommand or "")
-        + ''
-          firefoxDir=$(find "$out/lib/" -type d -name 'firefox*' -print -quit)
-
-          replaceSymlink() {
-            local symlink_path="$firefoxDir/$1"
-            local target_path=$(readlink -f "$symlink_path")
-            rm "$symlink_path"
-            cp "$target_path" "$symlink_path"
-          }
-        '';
-    });
+    then "firefox"
+    else "firefox-${cfg.variant}";
+  firefoxBinaryName = cfg.package.meta.mainProgram or defaultFirefoxBinary;
+  firefoxDesktopName = "${firefoxBinaryName}.desktop";
 in {
   options.modules.programs.firefox = {
     enable = mkEnableOption "Firefox browser with extensions";
@@ -69,12 +47,6 @@ in {
       type = types.bool;
       default = true;
       description = "Set Firefox as the default browser";
-    };
-
-    withAutoconfig = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Enable fx-autoconfig for userChrome.js support and symlink external chrome config";
     };
 
     searxngUrl = mkOption {
@@ -114,10 +86,7 @@ in {
 
     programs.firefox = {
       enable = true;
-      package =
-        if cfg.withAutoconfig
-        then firefox-with-autoconfig
-        else cfg.package;
+      package = cfg.package;
 
       configPath = "${config.home.homeDirectory}/.mozilla/firefox";
 
@@ -156,7 +125,7 @@ in {
         ];
 
         settings = {
-          "security.allow_unsafe_dangerous_privileged_evil_eval" = true;
+          "security.allow_unsafe_dangerous_privileged_evil_eval" = false;
           "accessibility.tabfocus_applies_to_xul" = true;
           "app.normandy.enabled" = false;
           "app.normandy.first_run" = false;
@@ -212,9 +181,6 @@ in {
           "extensions.pocket.enabled" = false;
           "extensions.pocket.onSaveRecs" = false;
           "extensions.shield-recipe-client.enabled" = false;
-          "general.config.filename" = "config.js";
-          "general.config.obscure_value" = 0;
-          "general.config.sandbox_enabled" = false;
           "general.smoothScroll" = true;
           "gfx.canvas.accelerated" = true;
           "gfx.webrender.all" = true;
@@ -247,7 +213,6 @@ in {
           "sidebar.revamp" = true;
           "sidebar.verticalTabs" = true;
           "svg.context-properties.content.enabled" = true;
-          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           "toolkit.tabbox.switchByScrolling" = false;
           "toolkit.telemetry.archive.enabled" = false;
           "toolkit.telemetry.enabled" = false;
@@ -274,9 +239,6 @@ in {
           # widget.wayland.* (this session is X11), Zen-only zen.* prefs, the
           # search-suggestion and AI/ML prefs, and gfx.webrender.software = false
           # which would break rendering on GPU-less hosts (bhairavi).
-          # Nothing here touches toolkit.legacyUserProfileCustomizations or
-          # general.config.*, so the userChrome.css / fx-autoconfig loading path
-          # is unaffected.
           "browser.preferences.defaultPerformanceSettings.enabled" = false;
 
           # Network — wider parallelism, no idle prefetching or predictor sockets
@@ -472,16 +434,5 @@ in {
         };
       };
     };
-
-    home.activation.linkFirefoxChrome = mkIf cfg.withAutoconfig (lib.hm.dag.entryAfter ["writeBoundary"] ''
-      chrome_dir="${config.home.homeDirectory}/.mozilla/firefox/${profile}/chrome"
-      if [ -L "$chrome_dir" ]; then
-        rm -f "$chrome_dir"
-      elif [ -d "$chrome_dir" ]; then
-        rm -rf "$chrome_dir"
-      fi
-      mkdir -p "$(dirname "$chrome_dir")"
-      $DRY_RUN_CMD ln -sfn /etc/nixos/external/firefox "$chrome_dir"
-    '');
   };
 }

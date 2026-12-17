@@ -18,9 +18,6 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # Enable LightDM display manager
-    modules.system.desktop.lightdm.enable = true;
-
     # Pointer input is owned by the hardware input module so mouse, trackball,
     # and touchpad settings live in one place regardless of window manager
     modules.hardware.input.enable = true;
@@ -35,6 +32,16 @@ in {
         exportConfiguration = true;
         updateDbusEnvironment = true;
         desktopManager.runXdgAutostartIfNone = true;
+
+        # Force GTK/Qt/SDL onto X11 inside X sessions only. These used to be
+        # global sessionVariables, which leaked into the mandir (uwsm)
+        # Wayland session through the login profile and pushed pyrefox,
+        # mshell and every toolkit app onto XWayland/X11.
+        displayManager.sessionCommands = ''
+          export GDK_BACKEND=x11
+          export QT_QPA_PLATFORM=xcb
+          export SDL_VIDEODRIVER=x11
+        '';
 
         windowManager.awesome = {
           enable = true;
@@ -163,9 +170,6 @@ in {
         LUA_PATH = "${pkgs.luajitPackages.luarocks}/share/lua/${pkgs.luajit.luaversion}/?.lua;${pkgs.luajitPackages.luarocks}/share/lua/${pkgs.luajit.luaversion}/?/init.lua;${pkgs.lua52Packages.lgi}/share/lua/5.2/?.lua;${pkgs.lua52Packages.lgi}/share/lua/5.2/?/init.lua";
         LUA_CPATH = "${pkgs.luajitPackages.luarocks}/lib/lua/${pkgs.luajit.luaversion}/?.so;${pkgs.lua52Packages.lgi}/lib/lua/5.2/?.so;${luaPam}/lib/lua/5.1/?.so";
         PATH = ["${pkgs.luajitPackages.luarocks}/bin"];
-        QT_QPA_PLATFORM = mkForce "xcb";
-        GDK_BACKEND = "x11";
-        SDL_VIDEODRIVER = "x11";
         _JAVA_AWT_WM_NONREPARENTING = "1";
         GI_TYPELIB_PATH = lib.concatStringsSep ":" [
           "${pkgs.glib.dev}/lib/girepository-1.0"

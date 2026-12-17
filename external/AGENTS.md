@@ -12,11 +12,10 @@ Git submodules for external configurations managed outside the NixOS flake. Each
 |------|-------------|
 | `awesome/` | Awesome WM config (see `awesome/AGENTS.md`) |
 | `nvim/` | Neovim config (see `nvim/AGENTS.md`) |
-| `firefox/` | Firefox theme/userChrome (see `firefox/AGENTS.md`) |
+| `pyrefox/` | Pyrefox — Firefox fork with the theme compiled in (see `pyrefox/README.md`) |
 | `base16_monokai_pro/` | Base16 Monokai Pro Spectrum color scheme |
 | `om/` | OpenMenu — Sanatana-Linux fork of numtide/llm-agents.nix |
 | `sharabha-gtk-theme/` | GTK theme (Sanatana-Linux) |
-| `lightdm-greeter-ganapati/` | LightDM webkit2 greeter theme (Sanatana-Linux) |
 | `new-albion-grub2-themes/` | GRUB2 theme set (Sanatana-Linux) |
 | `README.md` | Submodule documentation |
 
@@ -26,11 +25,10 @@ Git submodules for external configurations managed outside the NixOS flake. Each
 |-----------|---------|
 | `awesome/` | Awesome WM config — symlinked to `~/.config/awesome` (see `awesome/AGENTS.md`) |
 | `nvim/` | Neovim config — symlinked to `~/.config/nvim` (see `nvim/AGENTS.md`) |
-| `firefox/` | Firefox userChrome theme — symlinked to profile's `chrome/` dir (see `firefox/AGENTS.md`) |
+| `pyrefox/` | Pyrefox — Firefox fork with the theme compiled in (see `pyrefox/README.md`) |
 | `base16_monokai_pro/` | Base16 color scheme for Stylix |
 | `om/` | OpenMenu — Sanatana-Linux fork of numtide/llm-agents.nix |
 | `sharabha-gtk-theme/` | GTK theme (Sanatana-Linux) |
-| `lightdm-greeter-ganapati/` | LightDM webkit2 greeter theme (Sanatana-Linux) |
 | `new-albion-grub2-themes/` | GRUB2 theme set (Sanatana-Linux) |
 
 ## For AI Agents

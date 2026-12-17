@@ -127,11 +127,6 @@
       "repository": "mikeroyal/NixOS-Guide",
       "description": "External NixOS reference material. See context/research/nix-guides/.",
       "hidden": true
-    },
-    "lightdm-webkit2-sanatana": {
-      "repository": "Sanatana-Linux/lightdm-webkit2-sanatana",
-      "description": "In-house LightDM webkit2 greeter theme wired into the sea-greeter display manager module.",
-      "hidden": true
     }
   }
 }

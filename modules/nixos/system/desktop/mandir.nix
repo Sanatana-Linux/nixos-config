@@ -42,5 +42,11 @@ in {
     # definition would otherwise conflict with uwsm's. Broker is the
     # uwsm/upstream default on NixOS, so it wins here.
     services.dbus.implementation = mkForce "broker";
+
+    # mlogind is the only greeter when it is on. The xserver module turns
+    # LightDM on by default whenever X is enabled (awesome needs X), and the
+    # lightdm/xfce modules enable it too, so force every path to it off.
+    modules.system.desktop.lightdm.enable = mkIf cfg.greeter.enable (mkForce false);
+    services.xserver.displayManager.lightdm.enable = mkIf cfg.greeter.enable (mkForce false);
   };
 }

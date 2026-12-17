@@ -10,7 +10,7 @@ The `external/` directory contains git submodules. Each one is an independent Op
 |-----------|----------|-----------------|
 | `external/awesome/` | Awesome WM config repo | Yes — separate project |
 | `external/nvim/` | Neovim config repo | Yes — separate project |
-| `external/firefox/` | Firefox theme repo | Yes — separate project |
+| `external/pyrefox/` | Pyrefox Firefox fork | Yes — separate project |
 | `external/secrets/` | SOPS secrets repo | Yes — separate project |
 
 **Rules:**

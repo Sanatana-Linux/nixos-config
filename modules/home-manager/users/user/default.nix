@@ -34,7 +34,6 @@
       fastfetch.enable = true;
       firefox = {
         enable = true;
-        withAutoconfig = true;
       };
       kitty.enable = true;
       gpg.enable = true;

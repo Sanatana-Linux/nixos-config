@@ -134,7 +134,9 @@ in {
     # Ensure application environment variables are set for all applications
     home.sessionVariables = {
       TERMINAL = "kitty";
-      BROWSER = "firefox";
+      # Default only: the firefox module sets this to the binary name of the
+      # package it actually installs (firefox or pyrefox).
+      BROWSER = mkDefault "firefox";
       EDITOR = "nvim";
       VISUAL = "nvim";
       PAGER = "less";

@@ -11,7 +11,7 @@ User-level program configurations managed via home-manager. Each module configur
 | File | Description |
 |------|-------------|
 | `default.nix` | Re-exports program submodules |
-| `firefox.nix` | Firefox browser (config from `external/firefox`) |
+| `firefox.nix` | Firefox browser (pyrefox on bagalamukhi/kamala, stock Firefox elsewhere) |
 | `kitty.nix` | Kitty terminal emulator |
 | `ghostty.nix` | Ghostty terminal emulator |
 | `neovim.nix` | Neovim editor (config from `external/nvim`) |
@@ -32,7 +32,7 @@ User-level program configurations managed via home-manager. Each module configur
 ## For AI Agents
 
 ### Working In This Directory
-- Firefox and neovim configs are loaded from `external/` git submodules — do not inline their settings
+- Firefox uses the pyrefox package on bagalamukhi and kamala (theme compiled in); neovim config is loaded from the `external/nvim` git submodule — do not inline its settings
 - These are home-manager modules, not NixOS modules — use `programs.<name>` options, not `services` or `environment`
 
 <!-- MANUAL: Any manually added notes below this line are preserved on regeneration -->

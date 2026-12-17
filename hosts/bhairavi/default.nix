@@ -2,6 +2,7 @@
   inputs,
   lib,
   outputs,
+  pkgs,
   ...
 }: {
   imports = [
@@ -59,6 +60,7 @@
       };
       desktop = {
         awesomewm.enable = true;
+        lightdm.enable = true;
       };
       performance = {
         default.enable = true;
@@ -194,6 +196,11 @@
 
     stylix.enable = true;
   };
+
+  # Pyrefox carries the userChrome theme inside the browser binary, so it
+  # replaces the stock Firefox package outright — no profile chrome symlink.
+  home-manager.users.tlh.modules.programs.firefox.package =
+    inputs.pyrefox.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   services.xserver = {
     enable = true;

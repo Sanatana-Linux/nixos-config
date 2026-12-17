@@ -110,8 +110,6 @@
         awesomewm.enable = true;
         lightdm = {
           enable = true;
-          # Go-native Greeter Ganapati (imported via greeter-ganapati flake input).
-          greeter = "ganapati";
           # Headless most of the time: boot to the console, and start LightDM
           # from a tty once video is attached.
           autostart = false;
@@ -442,6 +440,11 @@
       # MINSTOP=hwmon2/pwm1=0
     '';
   };
+
+  # Pyrefox carries the userChrome theme inside the browser binary, so it
+  # replaces the stock Firefox package outright — no profile chrome symlink.
+  home-manager.users.tlh.modules.programs.firefox.package =
+    inputs.pyrefox.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   # Host-specific display configuration — the NVIDIA GPU is the only adapter.
   services.xserver = {

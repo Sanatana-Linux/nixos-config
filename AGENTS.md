@@ -25,7 +25,7 @@
 | `hosts/` | Per-host NixOS configs — 6 hosts (see `hosts/AGENTS.md`) |
 | `overlays/` | Nixpkgs overlays (see `overlays/AGENTS.md`) |
 | `pkgs/` | Custom packages — 8 derivations (see `pkgs/AGENTS.md`) |
-| `external/` | Git submodules — awesome, nvim, firefox, base16 scheme (see `external/AGENTS.md`) |
+| `external/` | Git submodules — awesome, nvim, pyrefox, base16 scheme (see `external/AGENTS.md`) |
 | `templates/` | 44 dev environment flake templates (see `templates/AGENTS.md`) |
 
 ## Hosts
@@ -84,7 +84,7 @@ nix develop  # enter project dev shell
 - **New Nix files:** Must `git add` before building — Nix flake only sees tracked files
 - **External configs:** Managed as git submodules in `external/`, linked via `mkOutOfStoreSymlink`
 - **Stylix:** Sets theme for most apps automatically — avoid duplicating color/font config in individual modules
-- **CRITICAL — Do NOT modify `external/` directory:** The `external/` directory contains git submodules (awesome, nvim, firefox, secrets) that are managed in their own repos. Only modify files in `external/` when explicitly instructed to do so. All NixOS configuration changes should be made in `modules/`, `hosts/`, `pkgs/`, or `overlays/`.
+- **CRITICAL — Do NOT modify `external/` directory:** The `external/` directory contains git submodules (awesome, nvim, pyrefox, secrets) that are managed in their own repos. Only modify files in `external/` when explicitly instructed to do so. All NixOS configuration changes should be made in `modules/`, `hosts/`, `pkgs/`, or `overlays/`.
 
 ## Flake Inputs
 
@@ -173,7 +173,6 @@ Project context is stored in `.opencode/context/`:
 - `nix-nixos-home-manager-ecosystem.md` — Full repo survey of Nix features
 - `nix-nixos-home-manager-official-docs.md` — Official docs reference (Context7)
 - `decisions.md` — Architecture Decision Records (ADRs)
-- `frameworks/sea-greeter-display-manager.md` — Sea greeter display manager integration
 - `research/` — External research and references
 
 ### Repository References

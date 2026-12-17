@@ -11,18 +11,6 @@ in {
   options.modules.system.desktop.lightdm = {
     enable = mkEnableOption "LightDM display manager";
 
-    greeter = mkOption {
-      type = types.enum ["slick" "ganapati"];
-      default = "slick";
-      description = ''
-        Which LightDM greeter to use. "slick" is lightdm-slick-greeter, a
-        lightweight GTK login screen. "ganapati" is the Go-native
-        lightdm-greeter-ganapati (libadwaita-styled, Wayland/X11 aware).
-        Both read the active session from the desktop manager, so this only
-        changes the login screen itself.
-      '';
-    };
-
     autoNumlock = mkOption {
       type = types.bool;
       default = false;
@@ -52,20 +40,12 @@ in {
     # LightDM only when something asks for the graphical target.
     systemd.defaultUnit = mkIf (!cfg.autostart) (mkForce "multi-user.target");
 
-    # Exactly one greeter may own lightdm.conf's greeter-session, and each
-    # greeter module registers the `greeter` option. Guard each on cfg.greeter
-    # so the unselected module never competes for it.
-    services.xserver.displayManager.lightdm.greeters.slick = mkIf (cfg.greeter == "slick") {
+    # slick-greeter is the only greeter wired here; the gruvbox-styled
+    # sharabha GTK theme and the wallpaper below are what the login screen
+    # actually renders.
+    services.xserver.displayManager.lightdm.greeters.slick = {
       enable = true;
       theme.name = "sharabha-gtk-theme";
-    };
-
-    services.xserver.displayManager.lightdm.greeters.ganapati = mkIf (cfg.greeter == "ganapati") {
-      enable = true;
-      themeName = "sharabha-gtk-theme";
-      # Ganapati would otherwise inherit stylix.image; pin the same asset
-      # the slick greeter uses so the login screen is unchanged.
-      wallpaper = ./assets/wallpaper.png;
     };
 
     # Install sharabha-gtk-theme system-wide so the greeter can find it

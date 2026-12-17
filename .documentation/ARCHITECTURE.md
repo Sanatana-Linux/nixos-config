@@ -19,7 +19,7 @@ How this NixOS configuration is put together.
 │   └── home-manager/       # User-level modules + per-user configs
 ├── overlays/               # Nixpkgs overlays (additions, modifications, stable pins)
 ├── pkgs/                   # Custom package derivations
-├── external/               # Git submodules (awesome, nvim, firefox, secrets, etc.)
+├── external/               # Git submodules (awesome, nvim, pyrefox, secrets, etc.)
 ├── templates/              # 44 dev environment flake templates
 └── shell.nix               # Development shell
 

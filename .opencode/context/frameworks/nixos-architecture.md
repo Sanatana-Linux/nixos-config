@@ -27,7 +27,7 @@ status: active
 │   └── home-manager/      # User-level modules (9 top-level dirs)
 ├── overlays/              # Nixpkgs overlays
 ├── pkgs/                  # Custom package derivations
-├── external/              # Git submodules (awesome, nvim, firefox, secrets, ...)
+├── external/              # Git submodules (awesome, nvim, pyrefox, secrets, ...)
 └── templates/             # 44 dev environment flake templates
 ```
 
@@ -116,7 +116,7 @@ Use `lib.mkMerge` for conditional configuration across different hardware varian
 
 ## Overlays and Packages
 
-- **`pkgs/`** — New package derivations (e.g., honor-icon-theme, sea-greeter)
+- **`pkgs/`** — New package derivations (e.g., honor-icon-theme, vesktop)
 - **`overlays/`** — Patches/overrides to existing nixpkgs packages
   - `additions/` — New packages not in nixpkgs
   - `modifications/` — Patched or modified packages  

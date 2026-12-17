@@ -77,6 +77,7 @@ with lib; {
           "100:class_g = 'i3lock'"
           "100:class_g = 'firefox'"
           "100:class_g = 'firefox-nightly'"
+          "100:class_g = 'pyrefox'"
           "60:class_g = 'Dunst'"
           "85:class_g = 'kitty' && focused"
           "80:class_g = 'kitty' && !focused"
@@ -101,6 +102,7 @@ with lib; {
         shadow-exclude = [
           "class_g = 'firefox'"
           "class_g = 'firefox-nightly'"
+          "class_g = 'pyrefox'"
           "class_g = 'Dunst'"
           "class_g = 'awesome'"
         ];

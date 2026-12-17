@@ -85,6 +85,22 @@ in {
       '';
     };
 
+    # The nixos firewall trusts only loopback and waydroid, so a guest's DHCP
+    # discover and DNS queries arrive on virbr0 and are dropped: the VM comes up
+    # with no address. Open just those services for the libvirt bridge.
+    networking.firewall.interfaces."virbr0" = {
+      allowedUDPPorts = [53 67 68];
+      allowedTCPPorts = [53];
+    };
+
+    # VMs on the system connection run as qemu-libvirtd, and dynamic ownership
+    # only fixes file ownership — not directory traversal. Home is 0700, so a
+    # disk or ISO stored under /home/tlh fails with "Permission denied" unless
+    # that user may enter the directory. Grant traverse (x) only.
+    systemd.tmpfiles.rules = [
+      "a+ /home/tlh - - - - group:qemu-libvirtd:x"
+    ];
+
     # Initialize swtpm-localca directory with proper permissions
     systemd.services.swtpm-localca-init = {
       description = "Initialize swtpm-localca directory";

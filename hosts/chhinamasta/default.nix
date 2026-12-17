@@ -74,6 +74,31 @@ in {
   services.xserver.enable = true;
   services.displayManager.defaultSession = "none+awesome";
 
+  # Pyrefox carries the userChrome theme inside the browser binary, so it
+  # replaces the stock Firefox package outright — no profile chrome symlink.
+  home-manager.users.user.modules.programs.firefox.package =
+    inputs.pyrefox.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+  # The live image boots straight into awesome: no display manager, no
+  # greeter, nothing greeter-shaped in the closure. getty autologins the live
+  # user on tty1 and that login shell starts X there. The startx module
+  # installs xinit plus the system-wide xinitrc (generateScript), which runs
+  # the awesome session script and wraps it in the systemd session target.
+  services.xserver.displayManager.startx = {
+    enable = true;
+    generateScript = true;
+  };
+
+  services.getty.autologinUser = "user";
+
+  programs.zsh.loginShellInit = ''
+    # Run once per login on the autologin console. Not exec'd, so if X fails
+    # to start the user lands on a shell prompt instead of a respawn loop.
+    if [ -z "$DISPLAY" ] && [ "$(tty)" = /dev/tty1 ]; then
+      startx
+    fi
+  '';
+
   # disko drives the partitioning; the rest are the userspace halves of the
   # filesystems and volume stacks the hosts use, plus nixos-install itself.
   environment.systemPackages = with pkgs; [

@@ -35,7 +35,6 @@
       fastfetch.enable = true;
       firefox = {
         enable = true;
-        withAutoconfig = true;
         searxngUrl = "http://localhost:8080";
         defaultSearchEngine = "SearXNG";
       };

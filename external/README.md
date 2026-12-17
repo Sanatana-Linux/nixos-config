@@ -13,6 +13,6 @@ insane to my hearts content and thus benefit more rapidly from devtools and css 
 The following Sanatana-Linux repositories are also tracked as submodules under `external/` for co-location with the NixOS configuration:
 
 - `external/om` — OpenMenu fork
+- `external/pyrefox` — Pyrefox Firefox fork (theme compiled in)
 - `external/sharabha-gtk-theme` — GTK theme
-- `external/lightdm-greeter-ganapati` — LightDM greeter theme
 - `external/bhairava-grub-theme` — GRUB theme

@@ -81,11 +81,12 @@
 
     # The private secrets checkout. A git flake's store copy leaves gitlink
     # directories empty, so the submodule's scripts are unreachable from pure
-    # evaluation. As a path input (flake = false) the working tree is copied
-    # into the store, and pure evaluation can import scripts.nix from it.
+    # evaluation. The submodule is its own repo (and its own flake), so it is
+    # declared as a local git input: its committed tree is copied into the
+    # store and pure evaluation can import scripts.nix from sourceInfo.
     secrets = {
-      url = "path:./external/secrets";
-      flake = false;
+      url = "git+file:///etc/nixos/external/secrets";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # PAM authentication bindings for Lua, loaded by awesome as

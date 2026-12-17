@@ -9,11 +9,15 @@ with lib; let
   cfg = config.modules.system.security.secretsTools;
 
   # The secrets tooling lives in the external/secrets submodule. A git flake's
-  # store copy leaves gitlink directories empty, so the submodule is also
-  # declared as a path input (flake = false) in flake.nix: its working tree is
-  # copied into the store and pure evaluation can import from it. The option
-  # below remains for tooling that runs outside the flake.
-  secretsRoot = if inputs ? secrets then inputs.secrets else cfg.secretsDir;
+  # store copy leaves gitlink directories empty, so the submodule — its own
+  # repo and its own flake — is also declared as a local git input in
+  # flake.nix: its committed tree is copied into the store and pure
+  # evaluation can import from it. The option below remains for tooling that
+  # runs outside the flake.
+  secretsRoot =
+    if inputs ? secrets
+    then inputs.secrets.sourceInfo.outPath
+    else cfg.secretsDir;
 
   secretsScripts = import (secretsRoot + "/nix/scripts.nix") {
     inherit pkgs;

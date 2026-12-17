@@ -53,9 +53,6 @@ prepend_keymap = [
   { on = ["R", "e"], run = "plugin recycle-bin -- empty",    desc = "Empty Trash" },
   { on = ["R", "D"], run = "plugin recycle-bin -- emptyDays", desc = "Empty Trash by days" },
 
-  # ── restore last deleted (boydaihungst/restore.yazi) ──────────────────────
-  { on = "U", run = "plugin restore", desc = "Restore last deleted files/folders" },
-
   # ── dupes — duplicate file finder (mshnwq/dupes.yazi) ─────────────────────
   { on = ["<A-d>", "i"], run = "plugin dupes interactive", desc = "Find duplicates (interactive)" },
   { on = ["<A-d>", "o"], run = "plugin dupes override",    desc = "Find duplicates (custom jdupes args)" },

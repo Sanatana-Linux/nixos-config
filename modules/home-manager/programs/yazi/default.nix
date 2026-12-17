@@ -352,11 +352,6 @@ with lib; {
               desc = "Empty Trash by days";
             }
             {
-              on = "U";
-              run = "plugin restore";
-              desc = "Restore last deleted files/folders";
-            }
-            {
               on = ["<A-d>" "i"];
               run = "plugin dupes interactive";
               desc = "Find duplicates (interactive)";
@@ -485,13 +480,6 @@ with lib; {
                 save_op = true;
               };
             };
-          };
-        };
-        restore = {
-          package = pkgs.yaziPlugins.restore;
-          settings = {
-            show_confirm = true;
-            suppress_success_notification = true;
           };
         };
         gvfs = {

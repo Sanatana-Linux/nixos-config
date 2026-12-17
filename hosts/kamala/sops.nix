@@ -1,5 +1,13 @@
 {
-  sops.defaultSopsFile = /etc/nixos/external/secrets/secrets.yaml;
+  inputs,
+  ...
+}:
+let
+  # The secrets submodule is its own repo; the flake declares it as a local
+  # git input so pure evaluation can hash secrets.yaml into the store.
+  secretsRoot = inputs.secrets.sourceInfo.outPath;
+in {
+  sops.defaultSopsFile = secretsRoot + "/secrets.yaml";
   # secrets.yaml is encrypted with the repo key's recipient — use the
   # decrypted system key installed by the secrets repo's
   # ensure-system-key script (source: keys.txt.age in external/secrets).

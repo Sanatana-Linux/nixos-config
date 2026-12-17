@@ -23,10 +23,15 @@ with lib; let
       enable_metrics: false
       privacypolicy_url: false
       donation_url: false
-      contact_url: false
+      # wikipedia, wikidata and openstreetmap refuse to load without a
+      # contact URL (it is sent in their User-Agent).
+      contact_url: "https://github.com/Sanatana-Linux"
 
     ui:
       static_use_hash: true
+      # Center the search box and results; the simple theme left-aligns
+      # them by default, which leaves them bunched on wide screens.
+      center_alignment: true
       # Open search results in new tab
       results_on_new_tab: true
 
@@ -95,8 +100,6 @@ with lib; let
       - name: media.ccc.de
         disabled: false
       - name: cachy os packages
-        disabled: false
-      - name: cara
         disabled: false
       - name: crossref
         disabled: false
@@ -204,8 +207,6 @@ with lib; let
         disabled: false
       - name: library genesis
         disabled: false
-      - name: library of congress
-        disabled: false
       - name: lobste.rs
         disabled: false
       - name: magnific
@@ -256,8 +257,6 @@ with lib; let
         disabled: true
       - name: quark images
         disabled: true
-      - name: reddit
-        disabled: false
       - name: searchmysite
         disabled: false
       - name: selfhst icons
@@ -352,26 +351,40 @@ with lib; let
         disabled: false
       - name: senscritique
         disabled: false
-      - name: infospace
-        disabled: false
+
+      # --- Tor-only engines: they fail to load without a Tor proxy
+      # (outgoing.using_tor_proxy), so keep them inactive ---
+      - name: ahmia
+        inactive: true
+      - name: torch
+        inactive: true
+
+      # --- Need API keys or extra config we don't have: keep them off so
+      # they are never loaded (and never log setup errors) ---
+      - name: astrophysics data system
+        inactive: true
+      - name: azure
+        inactive: true
+      - name: core.ac.uk
+        inactive: true
+      - name: elasticsearch
+        inactive: true
+      - name: marginalia
+        inactive: true
+      - name: piped.music
+        inactive: true
+      - name: springer nature
+        inactive: true
+      - name: youtube_api
+        inactive: true
+      - name: deepl
+        inactive: true
 
       # --- Inactive by default (needs API keys / extra config) ---
-      - name: astrophysics data system
-        disabled: false
-        inactive: false
       - name: avalw
         disabled: false
         inactive: false
-      - name: azure
-        disabled: false
-        inactive: false
       - name: cl0q
-        disabled: false
-        inactive: false
-      - name: core.ac.uk
-        disabled: false
-        inactive: false
-      - name: elasticsearch
         disabled: false
         inactive: false
       - name: ebay
@@ -407,9 +420,6 @@ with lib; let
       - name: luxxle news
         disabled: false
         inactive: false
-      - name: marginalia
-        disabled: false
-        inactive: false
       - name: neocities
         disabled: false
         inactive: false
@@ -419,16 +429,10 @@ with lib; let
       - name: piped
         disabled: false
         inactive: false
-      - name: piped.music
-        disabled: false
-        inactive: false
       - name: pixiv
         disabled: false
         inactive: false
       - name: rawweb
-        disabled: false
-        inactive: false
-      - name: springer nature
         disabled: false
         inactive: false
       - name: tonline
@@ -446,18 +450,21 @@ with lib; let
       - name: unobtanium
         disabled: false
         inactive: false
-      - name: youtube_api
-        disabled: false
-        inactive: false
-      - name: deepl
-        disabled: false
-        inactive: false
       - name: repology
         disabled: false
         inactive: false
       - name: wallhaven
         disabled: false
         inactive: false
+  '';
+
+  # botdetection reads limiter.toml even with server.limiter = false and
+  # warns when it is missing. Private instance: trust loopback only.
+  limiterToml = pkgs.writeText "searxng-limiter.toml" ''
+    [botdetection]
+    ipv4_prefix = 32
+    ipv6_prefix = 48
+    trusted_proxies = ["127.0.0.0/8", "::1"]
   '';
 in {
   options.modules.system.apps.searxng = {
@@ -503,6 +510,7 @@ in {
       # Mount generated config; container's entrypoint merges with defaults
       volumes = [
         "${settingsYaml}:/etc/searxng/settings.yml:ro"
+        "${limiterToml}:/etc/searxng/limiter.toml:ro"
       ];
       # secret_key is provided via env var from sops-nix managed file
       # (settings_defaults.py reads environ_name='SEARXNG_SECRET'), not from

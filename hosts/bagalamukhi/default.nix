@@ -106,14 +106,9 @@
           googleChrome = true;
         };
         ai = {
-          ollama = {
-            enable = true;
-            # nixpkgs ships 0.40.22 natively; the old 0.40.17 source override
-            # forced a multi-hour nvcc build after every nixpkgs bump. No cache
-            # carries ollama-cuda, so use the official prebuilt tarball: a
-            # switch downloads instead of compiling with CUDA.
-            package = pkgs.ollama-cuda-prebuilt;
-          };
+          # Disabled: no cache carries ollama-cuda, and every source build
+          # compiles CUDA kernels locally on each nixpkgs bump.
+          ollama.enable = false;
           core.enable = true;
         };
       };

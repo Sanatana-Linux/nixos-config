@@ -79,6 +79,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # The private secrets checkout. A git flake's store copy leaves gitlink
+    # directories empty, so the submodule's scripts are unreachable from pure
+    # evaluation. As a path input (flake = false) the working tree is copied
+    # into the store, and pure evaluation can import scripts.nix from it.
+    secrets = {
+      url = "path:./external/secrets";
+      flake = false;
+    };
+
     # PAM authentication bindings for Lua, loaded by awesome as
     # require("liblua_pam"). nixpkgs' lua-pam is marked broken under LuaJIT
     # (awesome runs LuaJIT, so a 5.2-ABI build will not load) and installs as

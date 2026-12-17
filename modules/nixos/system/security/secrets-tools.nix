@@ -2,26 +2,24 @@
   config,
   lib,
   pkgs,
+  inputs ? {},
   ...
 }:
 with lib; let
   cfg = config.modules.system.security.secretsTools;
 
-  # The secrets tooling lives in the external/secrets submodule. The submodule
-  # is not part of the flake tree -- a git flake's store copy leaves gitlink
-  # directories empty -- so it is referenced by absolute path, the same way
-  # sops.defaultSopsFile is in hosts/<host>/sops.nix. That requires --impure,
-  # which every build in this repo already passes.
-  #
-  # Importing the submodule's scripts.nix directly (rather than adding the
-  # private repo as a flake input) keeps evaluation working without needing
-  # credentials for a private input, and ties the installed copies to the
-  # checked-out submodule.
-  secretsScripts = import (cfg.secretsDir + "/nix/scripts.nix") {
+  # The secrets tooling lives in the external/secrets submodule. A git flake's
+  # store copy leaves gitlink directories empty, so the submodule is also
+  # declared as a path input (flake = false) in flake.nix: its working tree is
+  # copied into the store and pure evaluation can import from it. The option
+  # below remains for tooling that runs outside the flake.
+  secretsRoot = if inputs ? secrets then inputs.secrets else cfg.secretsDir;
+
+  secretsScripts = import (secretsRoot + "/nix/scripts.nix") {
     inherit pkgs;
     lib = pkgs.lib;
     systemKeyFile = cfg.sopsKeyFile;
-    repoRootDefault = cfg.secretsDir;
+    repoRootDefault = secretsRoot;
   };
 
   scriptNames = [

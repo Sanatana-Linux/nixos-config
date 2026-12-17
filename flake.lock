@@ -899,6 +899,7 @@
         "nur": "nur",
         "om": "om",
         "pyrefox": "pyrefox",
+        "secrets": "secrets",
         "sharabha-gtk": "sharabha-gtk",
         "sops-nix": "sops-nix",
         "stable": "stable",
@@ -922,6 +923,18 @@
         "repo": "rust-analyzer",
         "type": "github"
       }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "path": "./external/secrets",
+        "type": "path"
+      },
+      "original": {
+        "path": "./external/secrets",
+        "type": "path"
+      },
+      "parent": []
     },
     "sharabha-gtk": {
       "inputs": {

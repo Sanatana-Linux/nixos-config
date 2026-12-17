@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   inputs,
   ...
 }:
@@ -31,6 +32,34 @@ in {
         autologinUser = cfg.autologinUser;
       };
     };
+
+    # Declaring systemd.services.mlogind (in the mandir module / below)
+    # makes NixOS emit an overrides.conf pinning PATH to coreutils/systemd.
+    # mlogind resolves `mandir`/`mgreet`/`mctl` via PATH and silently falls
+    # back to the TTY greeter when they vanish. Keep the mandir package (and
+    # the system profile for the optional cage/foot fallback) on its PATH.
+    # The graphical greeter opens its own logind session so mandir gets DRM
+    # and XDG_RUNTIME_DIR. The upstream package installs a raw PAM file with
+    # bare module names (`pam_systemd.so`); NixOS PAM has no default module
+    # directory, so the optional line silently fails to load and mandir aborts
+    # with "XDG_RUNTIME_DIR is not set". Generate the same stack with absolute
+    # module paths.
+    environment.etc."pam.d/mlogind-greeter".source = lib.mkForce (pkgs.writeText "mlogind-greeter.pam" ''
+      #%PAM-1.0
+      auth        required    ${config.security.pam.package}/lib/security/pam_env.so
+      auth        required    ${config.security.pam.package}/lib/security/pam_permit.so
+      account     required    ${config.security.pam.package}/lib/security/pam_permit.so
+      password    required    ${config.security.pam.package}/lib/security/pam_deny.so
+      session     optional    ${config.security.pam.package}/lib/security/pam_keyinit.so force revoke
+      session     required    ${config.security.pam.package}/lib/security/pam_limits.so
+      session     required    ${config.security.pam.package}/lib/security/pam_loginuid.so
+      -session    optional    ${config.systemd.package}/lib/security/pam_systemd.so
+    '');
+
+    systemd.services.mlogind.path = [
+      config.programs.mandir.package
+      config.system.path
+    ];
 
     # mandir is the default session when this module is on. mkForce beats
     # the awesomewm module's plain assignment (and the host's), while the

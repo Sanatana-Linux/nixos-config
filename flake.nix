@@ -96,12 +96,11 @@
 
     # mandir — Sanatana Linux Wayland compositor + mshell desktop. The
     # source also lives in the external/mandir submodule (same pin
-    # discipline as om/pyrefox: github input here, submodule for direct
-    # source access). Built against this repo's nixpkgs.
-    mandir = {
-      url = "github:Sanatana-Linux/mandir";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # discipline as om/pyrefox). nixpkgs is deliberately NOT followed:
+    # mandir's CI builds the package with its own pinned nixpkgs and
+    # pushes it to the `sanatana` Cachix (same cache as pyrefox); following
+    # ours would change every derivation hash and miss the cache.
+    mandir.url = "github:Sanatana-Linux/mandir";
 
     disko = {
       url = "github:nix-community/disko";

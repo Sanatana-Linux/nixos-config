@@ -108,7 +108,11 @@
         ai = {
           ollama = {
             enable = true;
-            package = pkgs.ollama-cuda-04017;
+            # nixpkgs ships 0.40.22 natively; the old 0.40.17 source override
+            # forced a multi-hour nvcc build after every nixpkgs bump. No cache
+            # carries ollama-cuda, so use the official prebuilt tarball: a
+            # switch downloads instead of compiling with CUDA.
+            package = pkgs.ollama-cuda-prebuilt;
           };
           core.enable = true;
         };

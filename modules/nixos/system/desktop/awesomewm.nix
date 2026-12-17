@@ -171,6 +171,11 @@ in {
         LUA_CPATH = "${pkgs.luajitPackages.luarocks}/lib/lua/${pkgs.luajit.luaversion}/?.so;${pkgs.lua52Packages.lgi}/lib/lua/5.2/?.so;${luaPam}/lib/lua/5.1/?.so";
         PATH = ["${pkgs.luajitPackages.luarocks}/bin"];
         _JAVA_AWT_WM_NONREPARENTING = "1";
+        # Keep Qt logical DPI at the panel's 92 DPI baseline (X11 Xft.dpi
+        # comes from /etc/X11/Xresources) so Qt text is not oversized.
+        QT_FONT_DPI = "92";
+        QT_SCALE_FACTOR = "1";
+        QT_AUTO_SCREEN_SCALE_FACTOR = "0";
         GI_TYPELIB_PATH = lib.concatStringsSep ":" [
           "${pkgs.glib.dev}/lib/girepository-1.0"
           "${pkgs.gobject-introspection-unwrapped}/lib/girepository-1.0"
@@ -189,6 +194,14 @@ in {
     };
 
     security.pam.services.i3lock.enable = true;
+
+    # The 2560x1600 laptop panel reports ~189 DPI; without an explicit Xft.dpi
+    # Xft/GTK/Awesome fonts come up oversized. xsetup.sh merges
+    # /etc/X11/Xresources into every X session (Awesome included), so this
+    # applies on login without a live xrdb call.
+    environment.etc."X11/Xresources".text = ''
+      Xft.dpi: 92
+    '';
 
     # Create cursor theme initialization script for all sessions
     environment.etc."X11/Xsession.d/90-cursor-theme" = {

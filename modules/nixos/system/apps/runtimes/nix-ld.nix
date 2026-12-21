@@ -93,7 +93,7 @@ in {
           nv-codec-headers # NVIDIA codec headers
           nvidia-texture-tools # NVIDIA texture processing tools
           nvidia-vaapi-driver # NVIDIA VAAPI driver
-          nvtopPackages.nvidia # NVIDIA GPU monitoring tool
+          nvtop # GPU monitoring tool (all GPU families)
         ]
         ++ [
           libvdpau # Video Decode and Presentation API for Unix

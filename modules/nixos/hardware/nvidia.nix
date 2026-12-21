@@ -142,7 +142,7 @@ in {
           nvidia-vaapi-driver
           nvidia-texture-tools
           nv-codec-headers
-          nvtopPackages.full
+          nvtop
           # nvidia_cg_toolkit # NVIDIA Cg toolkit - not available on aarch64
           nvidia-optical-flow-sdk
           # Vulkan

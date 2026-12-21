@@ -167,6 +167,15 @@ Project skills live in `.opencode/skills/` (registered in `.opencode/opencode.js
 | `nixos-docs-reference` | Official docs index mapped to this repo |
 | `nixos-build-lock` | Concurrent-build lock + SOPS secrecy guard |
 
+## Git
+
+- **A commit is not finished until it is pushed.** Pushed commits are built by
+  Actions and populate the binary cache; an unpushed local commit makes
+  `nixos-rebuild switch` build everything from source. Always `git push` right
+  after committing (the local `post-commit` hook also pushes `HEAD` to the
+  branch's remote automatically, skipping rebase/merge/cherry-pick states).
+- Bump a pushed mandir pin only after its commit is on the remote.
+
 ## Context Files
 
 Project context is stored in `.opencode/context/`:

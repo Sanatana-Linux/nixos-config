@@ -988,11 +988,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797493405,
-        "narHash": "sha256-+hR6SWpxB/gNUXfLWEq2ll3uAXQF1CWxYtcOhfQZNTc=",
+        "lastModified": 1797915784,
+        "narHash": "sha256-hxA4GveZh4zB34TicsbzxGS+PCbiUYzsZEmsqhL/RkA=",
         "owner": "Sanatana-Linux",
         "repo": "sharabha-gtk-theme",
-        "rev": "70ba77099ad5c8927cc8b461b466387a005b9b0a",
+        "rev": "0e60898435f27cf2ac889802402594018f43e184",
         "type": "github"
       },
       "original": {

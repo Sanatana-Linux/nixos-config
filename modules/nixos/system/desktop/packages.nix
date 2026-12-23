@@ -63,6 +63,11 @@ in {
         wlogout
         grim
         slurp
+        # mshell's screenshot menu region tools: OCR (tesseract) and QR /
+        # barcode decode (zbarimg). The menu disables a tool when its binary
+        # is missing.
+        tesseract
+        zbar
         gpick
         cliphist
         brightnessctl

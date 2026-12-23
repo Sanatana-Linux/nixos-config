@@ -35,9 +35,8 @@ in {
 
     # Declaring systemd.services.mlogind (in the mandir module / below)
     # makes NixOS emit an overrides.conf pinning PATH to coreutils/systemd.
-    # mlogind resolves `mandir`/`mgreet`/`mctl` via PATH and silently falls
-    # back to the TTY greeter when they vanish. Keep the mandir package (and
-    # the system profile for the optional cage/foot fallback) on its PATH.
+    # mlogind resolves `mandir`/`mgreet`/`mctl` via PATH; keep the mandir
+    # package and the system profile on its PATH.
     # The graphical greeter opens its own logind session so mandir gets DRM
     # and XDG_RUNTIME_DIR. The upstream package installs a raw PAM file with
     # bare module names (`pam_systemd.so`); NixOS PAM has no default module

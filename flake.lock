@@ -521,11 +521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798088105,
-        "narHash": "sha256-+OKmdET+ry8z2m0PYm3B5fSLy/Is3Qh7kuE65EtuJE0=",
+        "lastModified": 1798130991,
+        "narHash": "sha256-3QC1x7xpDCjfKh2qUfq5ga3RjjyxDr7MFG+kjILAbDk=",
         "owner": "Sanatana-Linux",
         "repo": "mandir",
-        "rev": "0e4baa2a4c484718fc705a9b4a0078f8f3ef46f7",
+        "rev": "89a984bd6125babbef66cee00a068456f5bed559",
         "type": "github"
       },
       "original": {
@@ -901,11 +901,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797215587,
-        "narHash": "sha256-MB0+WJ7DC9q9m6EroONOzSmTCC96BLGheLFffoqfLCc=",
+        "lastModified": 1798108577,
+        "narHash": "sha256-yPbfLCXwvUZCEM7J16dL7n/E19fss055aynh/CcT7nc=",
         "owner": "Sanatana-Linux",
         "repo": "pyrefox",
-        "rev": "3633dfdb0c3cdccd9acbfbc89fbcdba65d05c57b",
+        "rev": "8eaa03a17a520828070335b34b12d0ec3cd68233",
         "type": "github"
       },
       "original": {

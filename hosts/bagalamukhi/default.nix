@@ -106,9 +106,13 @@
           googleChrome = true;
         };
         ai = {
-          # Disabled: no cache carries ollama-cuda, and every source build
-          # compiles CUDA kernels locally on each nixpkgs bump.
-          ollama.enable = false;
+          # Vulkan build: cache.nixos.org carries ollama-vulkan, while
+          # ollama-cuda has no cache and compiles CUDA kernels locally on
+          # every nixpkgs bump.
+          ollama = {
+            enable = true;
+            package = pkgs.ollama-vulkan;
+          };
           core.enable = true;
         };
       };

@@ -521,11 +521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798029659,
-        "narHash": "sha256-vQzWhziN3RFJ2YbICmai4ElgQBVinRms/HxFrIxacGM=",
+        "lastModified": 1798073396,
+        "narHash": "sha256-cbdVGubxVi+FWh5KQda3BORjnmwnZ3OOYxtCEouAtuQ=",
         "owner": "Sanatana-Linux",
         "repo": "mandir",
-        "rev": "9f98758d6ed7eb20dc9d38c1cc52b0aea349d2bf",
+        "rev": "d73304c42a7d37ac2567695c2b92fd7ac8ff7dac",
         "type": "github"
       },
       "original": {
@@ -988,11 +988,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797915784,
-        "narHash": "sha256-hxA4GveZh4zB34TicsbzxGS+PCbiUYzsZEmsqhL/RkA=",
+        "lastModified": 1798073158,
+        "narHash": "sha256-KPBTvW7Y2l7WX209PhvW/mkn88JNAJ7w4AXtskpx2hc=",
         "owner": "Sanatana-Linux",
         "repo": "sharabha-gtk-theme",
-        "rev": "0e60898435f27cf2ac889802402594018f43e184",
+        "rev": "47e89e2a0322c16ff91afd04979cb5d09d6f89ed",
         "type": "github"
       },
       "original": {

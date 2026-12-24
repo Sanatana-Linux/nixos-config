@@ -43,6 +43,7 @@ in {
         [
           # Editor
           neovim # Hyperextensible Vim-based editor
+          helix # Modal editor with built-in LSP and tree-sitter
 
           # Nix Tools
           any-nix-shell # Nix shell indicator

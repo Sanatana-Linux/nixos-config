@@ -64,7 +64,6 @@ in {
         ++ optionals cfg.developmentTools [
           appimage-run # Run AppImages
           appimageupdate # Update AppImages via embedded update info
-          gearlever # Manage and integrate AppImages into the desktop
           ventoy-full # Bootable USB creator
         ]
         # Window management

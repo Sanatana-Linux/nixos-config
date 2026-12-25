@@ -901,11 +901,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798222022,
-        "narHash": "sha256-mQaUd0BOdE2ULJ4PRDpIDhwDM4ONerfKVvmv34JRhUg=",
+        "lastModified": 1798222182,
+        "narHash": "sha256-DHqKzA0PN2vUanzqqqnBaUZJs0p8cze4ucrRByPyTJM=",
         "owner": "Sanatana-Linux",
         "repo": "pyrefox",
-        "rev": "1c5f9d8f292f676071dbd7bcaf1739ddc686db16",
+        "rev": "5579af43144b7331bc81eb0a824546a3aaa53ecf",
         "type": "github"
       },
       "original": {

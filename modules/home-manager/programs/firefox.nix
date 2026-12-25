@@ -92,6 +92,10 @@ in {
 
       profiles.${profile} = {
         id = 0;
+
+        settings = {
+          "browser.download.dir" = "${config.home.homeDirectory}/Downloads";
+        };
         extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
           about-sync
           absolute-enable-right-click

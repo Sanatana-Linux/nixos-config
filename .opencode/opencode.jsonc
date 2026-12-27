@@ -33,7 +33,8 @@
     ".opencode/rules/nixos-rebuild-invocation.md",
     ".opencode/rules/graph-context.md",
     ".opencode/rules/no-auto-rebuild.md",
-    ".opencode/rules/submodule-sync.md"
+    ".opencode/rules/submodule-sync.md",
+    ".opencode/rules/post-submodule-push.md"
   ],
   "tools": {
     "nix-build": true,

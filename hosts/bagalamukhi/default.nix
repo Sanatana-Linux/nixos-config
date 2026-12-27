@@ -94,6 +94,9 @@
         lxc.enable = true;
       };
       apps = {
+        # Mandir now provides native network and Bluetooth controls.
+        network-manager-applet.enable = false;
+        desktop-utils.networkManagerApplet = false;
         nix-ld.enable = true;
         nix-ld.enableNvidia = true;
         appimage = {
@@ -293,7 +296,10 @@
         enable = true;
         gpu.enable = false;
       };
-      bluetooth.enable = true;
+      bluetooth = {
+        enable = true;
+        bluemanApplet = false;
+      };
       udev.enable = true;
       lenovo = {
         enable = true;

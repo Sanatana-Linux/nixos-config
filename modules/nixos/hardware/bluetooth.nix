@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.hardware.bluetooth;
 in {
   options.modules.hardware.bluetooth = {
@@ -32,6 +33,12 @@ in {
       type = types.bool;
       default = true;
       description = "Automatically enable Bluetooth adapter";
+    };
+
+    bluemanApplet = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Start Blueman's tray applet alongside Bluetooth support";
     };
 
     reconnectAttempts = mkOption {
@@ -64,7 +71,7 @@ in {
       };
     };
 
-    services.blueman.enable = true;
+    services.blueman.enable = cfg.bluemanApplet;
 
     environment.systemPackages = with pkgs; [
       bluetuith

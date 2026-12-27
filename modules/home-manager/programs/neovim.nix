@@ -61,6 +61,8 @@ in {
         tree-sitter
         nodejs
         gcc
+        tectonic
+        lua5_1
       ])
       ++ cfg.extraPackages;
 

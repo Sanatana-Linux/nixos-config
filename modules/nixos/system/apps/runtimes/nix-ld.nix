@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.system.apps.nix-ld;
 in {
   options.modules.system.apps.nix-ld = {
@@ -24,6 +25,7 @@ in {
         [
           xdotool
           xdo
+          udev # libudev for dynamically linked binaries
           # Graphics
           clutter
           clutter-gtk # Clutter graphics library with GTK3 support

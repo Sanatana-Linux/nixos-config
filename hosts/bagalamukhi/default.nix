@@ -9,6 +9,7 @@
     ./hardware-configuration.nix
     ./sops.nix
     ../../modules/nixos/system/users/tlh.nix
+    ../../pkgs/problem-handlers.nix
   ];
 
   # Overlays
@@ -114,7 +115,7 @@
           # every nixpkgs bump.
           ollama = {
             enable = true;
-            package = pkgs.ollama-vulkan;
+            package = pkgs.stable.ollama-vulkan;
           };
           core.enable = true;
         };

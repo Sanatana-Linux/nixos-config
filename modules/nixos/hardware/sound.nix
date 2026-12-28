@@ -68,7 +68,6 @@ in {
       pulsemixer
       qpwgraph
       redoflacs
-      rustplayer
       tap-plugins
       vlc
     ];

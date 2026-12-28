@@ -14,6 +14,7 @@
     (import ./peakperf.nix {inherit inputs;})
     (import ./ffmpeg-full.nix {inherit inputs;})
     (import ./lenovo-legion.nix {inherit inputs;})
+    (import ./uefi-firmware-parser.nix {inherit inputs;})
     (import ./sillytavern.nix {inherit inputs;})
   ];
 in {

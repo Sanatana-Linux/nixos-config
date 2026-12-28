@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.system.multimedia;
 in {
   options.modules.system.multimedia = {
@@ -75,7 +76,7 @@ in {
           mjpegtools
           mp4v2
           oggvideotools
-          peek
+          stable.peek
           pypeek
           yt-dlp
           svt-av1

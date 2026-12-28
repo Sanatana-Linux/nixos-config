@@ -23,6 +23,28 @@
           svgwrite = python-prev.svgwrite.overridePythonAttrs (_: {
             doCheck = false;
           });
+          # PyOpenSSL's docs hook invokes Python 3.12 Sphinx 9.2, whose test
+          # conftest calls sys._is_gil_enabled() (Python 3.13+ only). Drop
+          # only its docs build inputs; OpenSSL remains for packaging.
+          pyopenssl = python-prev.pyopenssl.overridePythonAttrs (old: {
+            nativeBuildInputs =
+              builtins.filter (
+                input: input.name != "python3.12-sphinx-hook" && (input.pname or "") != "sphinx-rtd-theme"
+              )
+              old.nativeBuildInputs;
+            outputs = ["out" "dev"];
+          });
+          typeguard = python-prev.typeguard.overridePythonAttrs (old: {
+            build-system =
+              builtins.filter (
+                input:
+                  input.name
+                  != "python3.12-sphinx-hook"
+                  && !builtins.elem (input.pname or "") ["sphinx-autodoc-typehints" "sphinx-rtd-theme"]
+              )
+              old.build-system;
+            outputs = ["out"];
+          });
         }
     );
   };

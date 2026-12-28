@@ -4,7 +4,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.shell.cli-tools;
 in {
   options.modules.shell.cli-tools = {
@@ -46,7 +47,7 @@ in {
       rsync
       sd
       trash-cli
-      television
+      stable.television
       tree
       unrar
       unzip

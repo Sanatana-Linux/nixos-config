@@ -564,11 +564,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795050019,
-        "narHash": "sha256-r2aMRKu8fIk1VfrgNb4hcSLtsNeEC3KQzznBd83Ijyc=",
+        "lastModified": 1798604915,
+        "narHash": "sha256-qtxzzfIzWpEpmAHQBcnW2xMGL30UZnkYgKVAqFgRovc=",
         "owner": "Sanatana-Linux",
         "repo": "new-albion-grub2-themes",
-        "rev": "3ca5db6f085ff43fa876d664447d0fccd36a6eac",
+        "rev": "62c707785410eda17e5638da36efe05ea6d9e645",
         "type": "github"
       },
       "original": {

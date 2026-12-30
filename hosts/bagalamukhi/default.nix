@@ -55,6 +55,7 @@
           style = "window";
           side = "right";
           color = "dark";
+          screen = "2k";
         };
         advancedBios.enable = true;
         development.enable = true;

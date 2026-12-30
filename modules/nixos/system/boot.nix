@@ -16,6 +16,11 @@ with lib; let
     "2k" = "2560x1440";
     "4k" = "3840x2160";
   };
+  themeAssetSizes = {
+    "1080p" = {width = 1920; height = 1080;};
+    "2k" = {width = 2560; height = 1440;};
+    "4k" = {width = 3840; height = 2160;};
+  };
 
   # New Albion is a directory of assets plus generate.sh, which lays one theme
   # directory out from a (theme, style, side, color, screen) tuple. The flake
@@ -28,7 +33,7 @@ with lib; let
     version = "1.0.0";
     src = inputs.new-albion-grub;
 
-    nativeBuildInputs = [pkgs.bash pkgs.coreutils];
+    nativeBuildInputs = [pkgs.bash pkgs.coreutils pkgs.imagemagick pkgs.inkscape];
 
     buildPhase = ''
       runHook preBuild
@@ -39,6 +44,26 @@ with lib; let
         --color ${grubTheme.color} \
         --screen ${grubTheme.screen} \
         --dest .
+      # Keep the GRUB palette aligned with the sole system Base16 scheme:
+      # Sanatana Linux (base00/base05/base07/base0D). Stylix's GRUB target is
+      # disabled because this theme is generated externally.
+      themeDir="New-Albion-${grubTheme.variant}-${grubTheme.style}-${grubTheme.side}-${grubTheme.color}-${grubTheme.screen}"
+      # The upstream JPGs are only 1920x1080 even for its 2k/4k presets.
+      # Re-render the selected vector artwork at this host's requested size.
+      inkscape \
+        --export-id="background-${grubTheme.variant}-${grubTheme.style}-${grubTheme.side}-${grubTheme.color}" \
+        --export-id-only \
+        --export-width=${toString themeAssetSizes.${grubTheme.screen}.width} \
+        --export-height=${toString themeAssetSizes.${grubTheme.screen}.height} \
+        --export-filename="$themeDir/background.png" \
+        "backgrounds/backgrounds-${grubTheme.variant}.svg"
+      magick "$themeDir/background.png" "$themeDir/background.jpg"
+      rm "$themeDir/background.png"
+      substituteInPlace "$themeDir/theme.txt" \
+        --replace-fail 'desktop-color: "#1c1c1c"' 'desktop-color: "#0c0c0c"' \
+        --replace-fail 'item_color = "#efefef"' 'item_color = "#bab6c0"' \
+        --replace-fail 'selected_item_color = "#ffffff"' 'selected_item_color = "#f7f1ff"' \
+        --replace-fail 'color = "#ffffff"' 'color = "#8fa6e0"'
       runHook postBuild
     '';
 

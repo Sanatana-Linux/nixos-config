@@ -20,6 +20,10 @@
 >
 > This is my personal NixOS configuration. It changes without notice, breaks between long stretches of stability, and exists to serve my workflow. You're welcome to read through it and borrow ideas, but treat it as a reference, not a template.
 
+## Firefox
+
+The Firefox UI customizations previously maintained in `Thomashighbaugh/firefox` are continued in [Sanatana-Linux/pyrefox](https://github.com/Sanatana-Linux/pyrefox). Pyrefox forks Firefox and applies these UI modifications during compilation, avoiding the security vulnerabilities associated with `userChrome.js` engines and providing a more seamless developer experience, at the expense of rapid iteration.
+
 ## Hosts
 
 | Host | Machine | Description |

@@ -525,11 +525,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798656609,
-        "narHash": "sha256-SN/e/YacmAZ+eJ9CPhm6lQfIxWYZuqrOlPae4K4ZMBs=",
+        "lastModified": 1798683202,
+        "narHash": "sha256-eDp/RMtH52sNhalvMYfxtWkb6G/9OMJCe6lQOmcskyw=",
         "owner": "Sanatana-Linux",
         "repo": "mandir",
-        "rev": "dc583d6d1ce641abcbc78e707a221e11c53a82bc",
+        "rev": "1fddc5c2247e21480bff1f202ff4fcfb2a4b1fbb",
         "type": "github"
       },
       "original": {

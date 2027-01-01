@@ -46,7 +46,6 @@
         enable = true;
         components = ["secrets" "ssh" "pkcs11"];
       };
-      picom.enable = config.modules.desktop.awesome.enable;
       xscreensaver.enable = true;
     };
   };

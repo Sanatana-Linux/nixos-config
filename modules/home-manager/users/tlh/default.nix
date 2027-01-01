@@ -49,7 +49,6 @@
         enable = true;
         components = ["secrets" "ssh" "pkcs11"];
       };
-      picom.enable = config.modules.desktop.awesome.enable;
       # xscreensaver disabled — it competed with the in-process AwesomeWM
       # lockscreen. Both grab the keyboard when idle (xscreensaver after 9 min
       # via X resources, xautolock after 10 min via core/autostart), and

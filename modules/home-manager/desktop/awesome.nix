@@ -3,7 +3,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.desktop.awesome;
 in {
   options.modules.desktop.awesome = {
@@ -11,6 +12,10 @@ in {
   };
 
   config = mkIf cfg.enable {
+    # Awesome's autostart starts Picom on X11; this dependency supplies its
+    # package and generated config without enabling the systemd service.
+    modules.services.picom.enable = true;
+
     home.activation.linkAwesomeConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
       if [ -L ${config.home.homeDirectory}/.config/awesome ]; then
         rm -f ${config.home.homeDirectory}/.config/awesome

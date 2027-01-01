@@ -14,7 +14,7 @@ with lib; {
     };
   };
 
-  config = mkIf (config.modules.services.picom.enable && config.modules.desktop.awesome.enable) {
+  config = mkIf config.modules.services.picom.enable {
     services.picom = {
       enable = true;
       package = pkgs.picom-pijulius;
@@ -155,9 +155,8 @@ with lib; {
       };
     };
 
-    # Picom is an X11 compositor. In a Wayland session it cannot acquire
-    # compositing ownership, and Restart=always would spin forever while
-    # Mandir is already compositing the XWayland display.
-    systemd.user.services.picom.Unit.ConditionEnvironment = "!WAYLAND_DISPLAY";
+    # Awesome's autostart command owns Picom's lifecycle. Keep the generated
+    # config and package, but don't also launch the HM service in Wayland.
+    systemd.user.services.picom.Install.WantedBy = mkForce [];
   };
 }

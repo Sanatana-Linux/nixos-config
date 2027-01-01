@@ -154,5 +154,10 @@ with lib; {
         };
       };
     };
+
+    # Picom is an X11 compositor. In a Wayland session it cannot acquire
+    # compositing ownership, and Restart=always would spin forever while
+    # Mandir is already compositing the XWayland display.
+    systemd.user.services.picom.Unit.ConditionEnvironment = "!WAYLAND_DISPLAY";
   };
 }

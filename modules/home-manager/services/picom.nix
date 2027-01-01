@@ -14,7 +14,7 @@ with lib; {
     };
   };
 
-  config = mkIf config.modules.services.picom.enable {
+  config = mkIf (config.modules.services.picom.enable && config.modules.desktop.awesome.enable) {
     services.picom = {
       enable = true;
       package = pkgs.picom-pijulius;

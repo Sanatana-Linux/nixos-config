@@ -123,6 +123,9 @@
       };
       desktop = {
         awesomewm.enable = true;
+        # Keep Mandir's native capture, clipboard, editor, OCR/QR and
+        # recording tools in the system profile, not just the package wrapper.
+        packages.wayland.enable = true;
         # mandir is the default compositor + desktop shell (mshell), with
         # its mlogind greeter replacing ReGreet/greetd. AwesomeWM stays
         # selectable in the greeter next to mandir and Umbriel.

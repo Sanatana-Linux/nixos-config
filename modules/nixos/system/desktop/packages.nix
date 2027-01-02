@@ -4,8 +4,10 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.system.desktop.packages;
+  screenshotTesseract = pkgs.tesseract5.override {enableLanguages = ["eng" "tur"];};
 in {
   options.modules.system.desktop.packages = {
     enable = mkOption {
@@ -63,11 +65,20 @@ in {
         wlogout
         grim
         slurp
+        wl-clipboard
+        swappy
+        wf-recorder
         # mshell's screenshot menu region tools: OCR (tesseract) and QR /
         # barcode decode (zbarimg). The menu disables a tool when its binary
         # is missing.
-        tesseract
+        screenshotTesseract
         zbar
+        # mshell's camera overlay and wf-recorder audio mixer.
+        ffmpeg
+        v4l-utils
+        pulseaudio
+        libnotify
+        xdg-utils
         gpick
         cliphist
         brightnessctl

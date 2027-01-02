@@ -28,6 +28,7 @@ in {
         # System Management
         gnome-disk-utility # Disk manager
         gparted # Partition editor
+        disktui # Terminal disk management utility
         (bleachbit.overridePythonAttrs (old: {
           propagatedBuildInputs = old.propagatedBuildInputs ++ [python3Packages.psutil];
         })) # System cleaner (psutil included for full functionality)      file-roller # Archive manager
